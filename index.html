@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+8<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,7 +10,7 @@
 @media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:1fr;padding-top:32px}.hero-art{min-height:170px}}@media(max-width:600px){.nav{padding:12px 14px}.brand{font-size:18px}.nav .btn{padding:9px 11px;font-size:12px}.hero{padding:30px 15px 20px;gap:17px}.wrap{padding:10px 14px 55px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pbody{padding:10px}.pbody h3{font-size:13px}.price{font-size:17px}.orderrow{flex-direction:column}.orderrow .btn{width:100%}.formgrid{grid-template-columns:1fr}.sectionhead h2{font-size:21px}}
 </style></head>
 <body>
-<header class="topbar"><nav class="nav"><a class="brand" href="#home">FIGURE <span>NOVA</span></a><div class="navright"><a class="btn btn-outline" href="#products">Shop</a><button class="btn btn-primary" onclick="openAdmin()">Admin Panel</button></div></nav></header>
+<header class="topbar"><nav class="nav"><a class="brand" href="#home">FIGURE <span>NOVA</span></a><div class="navright"><a class="btn btn-outline" href="#products">Shop</a><button style="display:none" onclick="openAdmin()">Admin Panel</button></div></nav></header>
 <main id="home"><section class="hero"><div><div class="eyebrow">Gadgets · Figures · Unique Items</div><h1>Find Your Next<br><em>Favorite Thing.</em></h1><p>Discover cool gadgets, smart accessories, collectible figures and unique finds — all in one place.</p><a href="#products" class="btn btn-primary">Explore Products&nbsp; →</a></div><div class="hero-art"><div><strong>FIGURE<br>NOVA</strong><small>YOUR WORLD OF COOL FINDS</small></div></div></section>
 <section class="wrap" id="products"><div class="sectionhead"><div><div class="eyebrow">Our collection</div><h2>Shop Products</h2></div><span class="muted" id="count">0 products</span></div><div class="toolbar"><input id="search" class="search" placeholder="Search products..." oninput="renderProducts()"><div class="filters" id="filters"></div></div><div class="grid" id="productGrid"></div></section></main>
 <footer class="footer"><b>FIGURE NOVA</b><p>Gadgets · Figures · Unique Items</p><p>Order directly through WhatsApp or Facebook Messenger.</p><button class="btn btn-outline" onclick="openAdmin()">Admin Login</button><p>© <span id="year"></span> FIGURE NOVA</p></footer>
