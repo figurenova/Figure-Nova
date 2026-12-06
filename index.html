@@ -1,953 +1,882 @@
 <!DOCTYPE html>
-
-<html lang="en">
-
+<html lang="bn">
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="theme-color" content="#10101a">
-
-<meta name="description" content="FIGURE NOVA — Gadgets, figures and unique finds.">
-
-<title>FIGURE NOVA | Gadgets & More</title>
-
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="FIGURE NOVA — আপনার পছন্দের পণ্য খুঁজে নিন। Gadgets, figures and unique finds.">
+<title>FIGURE NOVA | আপনার পছন্দের স্টোর</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-
-:root{--bg:#0b0b12;--panel:#151522;--panel2:#1d1d2c;--text:#f7f7fb;--muted:#a6a6b8;--line:#2b2b3d;--pink:#ff4fa3;--violet:#8b6cff;--green:#20c879}
-
+:root{
+  --bg:#f8faff;
+  --surface:#ffffff;
+  --soft:#eef3ff;
+  --text:#0f172a;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --blue:#1d63ed;
+  --blue-dark:#1449b8;
+  --pink:#ec4899;
+  --green:#16a34a;
+  --shadow:0 10px 28px rgba(15,23,42,.06);
+  --radius:20px;
+}
 *{box-sizing:border-box}
-
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Hind Siliguri','Plus Jakarta Sans',sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
 button,input,select,textarea{font:inherit}
-
 button,a{cursor:pointer}
-
 a{color:inherit;text-decoration:none}
 
-.topbar{background:#11111b;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+/* Top Navbar */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  max-width:1160px;margin:auto;
+  padding:12px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.brand-box{display:flex;align-items:center;gap:10px}
+.logo-badge{
+  width:46px;height:46px;border-radius:50%;
+  border:1.5px solid var(--line);background:#fff;
+  display:grid;place-items:center;overflow:hidden;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-weight:800;font-size:13px;letter-spacing:-.5px;
+  box-shadow:0 3px 10px rgba(15,23,42,.06);
+}
+.logo-badge img{width:100%;height:100%;object-fit:cover;display:block}
+.logo-badge span{color:var(--blue)}
+.brand-title{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-weight:800;font-size:18px;letter-spacing:.4px;
+}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{
+  width:40px;height:40px;border-radius:12px;
+  border:1px solid var(--line);background:#fff;
+  color:var(--text);display:grid;place-items:center;
+  font-size:17px;transition:.18s ease;
+}
+.icon-btn:hover{border-color:var(--blue);color:var(--blue);background:#f4f8ff}
 
-.nav{max-width:1180px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+/* Search Bar Drawer */
+.search-drawer{
+  max-width:1160px;margin:0 auto;padding:0 18px 12px;
+  display:none;
+}
+.search-drawer.open{display:block}
+.search-input{
+  width:100%;background:#fff;border:1.5px solid var(--line);
+  border-radius:14px;padding:11px 15px;font-size:15px;color:var(--text);outline:none;
+}
+.search-input:focus{border-color:var(--blue)}
 
-.brand{font-weight:950;letter-spacing:1.7px;font-size:22px}
+/* Hero Section */
+.hero{
+  background:
+    radial-gradient(circle at 50% 0%, rgba(29,99,237,.14), transparent 62%),
+    linear-gradient(180deg, #eef4ff 0%, #f8faff 100%);
+  padding:36px 18px 34px;
+  text-align:center;
+  border-bottom:1px solid #edf2fa;
+}
+.hero-inner{max-width:740px;margin:auto}
+.hero h1{
+  margin:0;
+  font-size:clamp(30px,6.8vw,52px);
+  line-height:1.18;
+  font-weight:700;
+  color:#0b1324;
+}
+.hand-brand{
+  display:inline-block;
+  font-family:'Caveat',cursive;
+  font-size:clamp(34px,7.5vw,58px);
+  font-weight:700;
+  color:#111827;
+  position:relative;
+  padding:0 6px;
+}
+.hand-brand::after{
+  content:"";
+  position:absolute;left:2px;right:2px;bottom:-3px;height:5px;
+  border-radius:999px;
+  background:linear-gradient(90deg,#2563eb,#60a5fa);
+  transform:rotate(-1.5deg);
+}
+.hero-sub{
+  margin:14px auto 24px;
+  max-width:540px;
+  color:var(--muted);
+  font-size:16px;
+  line-height:1.6;
+}
+.cta-row{
+  display:flex;align-items:center;justify-content:center;
+  gap:12px;flex-wrap:wrap;
+}
+.btn-pill{
+  border-radius:999px;
+  padding:13px 24px;
+  font-weight:700;font-size:15px;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:.18s ease;
+}
+.btn-shop{
+  background:linear-gradient(180deg,#2563eb,#1749c7);
+  color:#fff;border:0;
+  box-shadow:0 10px 22px rgba(29,99,237,.28);
+}
+.btn-shop:hover{transform:translateY(-1px);box-shadow:0 13px 26px rgba(29,99,237,.34)}
+.btn-new{
+  background:#fff;color:#0f172a;
+  border:1px solid var(--line);
+  box-shadow:0 4px 14px rgba(15,23,42,.04);
+}
+.btn-new:hover{border-color:#cbd5e1;background:#f8fafc}
 
-.brand span{color:var(--pink)}
+/* Container & Section Headers */
+.container{max-width:1160px;margin:auto;padding:22px 18px 64px}
+.sec-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin:22px 0 14px;
+}
+.sec-title{
+  margin:0;font-size:clamp(21px,4vw,27px);font-weight:700;
+  display:flex;align-items:center;gap:7px;
+}
+.sec-title span.accent-word{color:#64748b;font-weight:600}
+.see-all{
+  font-size:14px;font-weight:600;color:var(--blue);
+  display:inline-flex;align-items:center;gap:4px;
+  background:none;border:0;padding:4px 6px;
+}
+.see-all:hover{text-decoration:underline}
 
-.navright{display:flex;gap:9px;align-items:center}
+/* Category Cards Strip */
+.cat-strip{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+.cat-card{
+  background:#fff;border:1px solid var(--line);
+  border-radius:18px;padding:10px;
+  text-align:center;transition:.18s ease;
+  box-shadow:var(--shadow);
+}
+.cat-card:hover,.cat-card.active{
+  border-color:var(--blue);
+  transform:translateY(-2px);
+}
+.cat-thumb{
+  aspect-ratio:1/1;border-radius:14px;
+  background:linear-gradient(155deg,#e9f0ff,#dce7ff);
+  position:relative;overflow:hidden;
+  display:grid;place-items:center;font-size:32px;
+}
+.cat-thumb img{width:100%;height:100%;object-fit:cover}
+.cat-badge{
+  position:absolute;top:8px;left:8px;
+  background:#1d63ed;color:#fff;
+  font-size:11px;font-weight:700;
+  padding:3px 9px;border-radius:999px;
+}
+.cat-name{
+  margin-top:9px;
+  font-family:'Caveat','Hind Siliguri',sans-serif;
+  font-size:19px;font-weight:700;color:#1e293b;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
 
-.btn{border:0;border-radius:12px;padding:11px 15px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+/* Products Grid */
+.prod-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+}
+.prod-card{
+  background:#fff;border:1px solid var(--line);
+  border-radius:20px;overflow:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:var(--shadow);transition:.18s ease;
+}
+.prod-card:hover{transform:translateY(-2px);border-color:#cbd5e1}
+.prod-img-wrap{
+  position:relative;aspect-ratio:1/1;
+  background:linear-gradient(160deg,#f1f5f9,#e2e8f0);
+  overflow:hidden;
+}
+.prod-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.prod-ph{
+  width:100%;height:100%;display:grid;place-items:center;
+  font-size:40px;color:#475569;
+}
+.tag-pill{
+  position:absolute;top:12px;left:12px;
+  background:#1d63ed;color:#fff;
+  font-size:12px;font-weight:700;
+  padding:4px 10px;border-radius:999px;
+}
+.float-actions{
+  position:absolute;top:12px;right:12px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.circle-act{
+  width:36px;height:36px;border-radius:50%;
+  background:#fff;border:1px solid #e2e8f0;
+  color:#334155;display:grid;place-items:center;
+  font-size:15px;box-shadow:0 4px 10px rgba(15,23,42,.08);
+}
+.circle-act.liked{color:#e11d48;border-color:#fecdd3;background:#fff1f2}
+.prod-body{
+  padding:14px;display:flex;flex-direction:column;gap:8px;flex:1;
+}
+.prod-title{
+  margin:0;
+  font-family:'Caveat','Hind Siliguri',sans-serif;
+  font-size:21px;line-height:1.25;font-weight:700;color:#0f172a;
+}
+.prod-desc{
+  font-size:13px;color:var(--muted);line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.price-row{
+  display:flex;align-items:baseline;gap:8px;margin-top:auto;
+}
+.price-now{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-weight:800;font-size:20px;color:#0f172a;
+}
+.price-old{
+  font-size:13px;color:#94a3b8;text-decoration:line-through;
+}
+.order-btns{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;
+}
+.btn-wa,.btn-ms{
+  border-radius:12px;padding:9px 10px;
+  font-size:13px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+}
+.btn-wa{background:#16a34a;color:#fff;border:0}
+.btn-ms{background:#eff6ff;color:#1d63ed;border:1px solid #bfdbfe}
 
-.btn-primary{background:linear-gradient(110deg,var(--pink),var(--violet));color:white}
+.empty-box{
+  grid-column:1/-1;background:#fff;border:1px dashed #cbd5e1;
+  border-radius:18px;padding:42px 18px;text-align:center;color:var(--muted);
+}
 
-.btn-outline{background:transparent;border:1px solid var(--line);color:var(--text)}
+/* Footer */
+.footer{
+  background:#fff;border-top:1px solid var(--line);
+  padding:28px 18px;text-align:center;color:var(--muted);font-size:14px;
+}
+.footer b{color:var(--text)}
+.admin-link-btn{
+  margin-top:10px;background:#f1f5f9;color:#334155;
+  border:1px solid var(--line);border-radius:10px;
+  padding:7px 14px;font-size:13px;font-weight:600;
+}
 
-.hero{max-width:1180px;margin:auto;padding:48px 20px 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+/* Floating Help Buttons */
+.float-help{
+  position:fixed;right:16px;bottom:16px;z-index:18;
+  display:flex;flex-direction:column;gap:9px;
+}
+.help-btn{
+  width:46px;height:46px;border-radius:50%;
+  color:#fff;display:grid;place-items:center;font-size:19px;
+  box-shadow:0 8px 20px rgba(15,23,42,.18);
+}
+.help-wa{background:#16a34a}
+.help-ms{background:#1d63ed}
 
-.eyebrow{color:#ff83bc;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:850}
-
-.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.02;margin:13px 0}
-
-.hero h1 em{font-style:normal;background:linear-gradient(90deg,#ff5da9,#9d80ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-
-.hero p{color:var(--muted);line-height:1.7;max-width:510px}
-
-.hero-art{min-height:250px;border:1px solid #34304b;border-radius:28px;background:radial-gradient(circle at 70% 25%,#5a3278 0,#25203c 34%,#151522 72%);display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;overflow:hidden}
-
-.hero-art strong{font-size:clamp(30px,5vw,55px);letter-spacing:3px;text-shadow:0 8px 30px #000}
-
-.hero-art small{display:block;color:#d4c9ff;letter-spacing:3px;margin-top:10px}
-
-.wrap{max-width:1180px;margin:auto;padding:12px 20px 70px}
-
-.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0 20px}
-
-.search{flex:1;min-width:190px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 15px;color:white;outline:none}
-
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-
-.chip{background:var(--panel);border:1px solid var(--line);border-radius:30px;padding:9px 13px;color:#c8c8d6;font-size:13px}
-
-.chip.active{background:#392342;border-color:#b64c91;color:white}
-
-.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:24px 0 14px}
-
-.sectionhead h2{margin:0;font-size:25px}
-
-.muted{color:var(--muted);font-size:13px}
-
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-
-.product{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden;display:flex;flex-direction:column}
-
-.product img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#242434}
-
-.placeholder{aspect-ratio:1/1;display:grid;place-items:center;background:linear-gradient(140deg,#29243d,#181824);font-size:42px}
-
-.pbody{padding:13px;display:flex;flex-direction:column;gap:8px;flex:1}
-
-.cat{color:#c08cff;font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:800}
-
-.pbody h3{font-size:15px;margin:0;line-height:1.35}
-
-.price{font-weight:900;font-size:19px}
-
-.orderrow{display:flex;gap:7px;margin-top:auto}
-
-.orderrow .btn{padding:9px 10px;font-size:12px;flex:1}
-
-.empty{grid-column:1/-1;text-align:center;padding:45px 15px;background:var(--panel);border:1px dashed var(--line);border-radius:16px;color:var(--muted)}
-
-.footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;color:var(--muted);font-size:13px}
-
-.footer b{color:white}
-
-.contact-float{position:fixed;right:16px;bottom:16px;z-index:4;display:flex;flex-direction:column;gap:9px}
-
-.floatbtn{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:white;font-size:20px;box-shadow:0 5px 20px #0008}
-
-.wa{background:#16b765}
-
-.ms{background:#087cff}
-
-
-
-.modal{position:fixed;inset:0;background:#000b;z-index:10;display:none;align-items:center;justify-content:center;padding:15px}
-
+/* Admin Modal */
+.modal{
+  position:fixed;inset:0;background:rgba(15,23,42,.55);
+  z-index:30;display:none;align-items:center;justify-content:center;padding:15px;
+}
 .modal.show{display:flex}
-
-.dialog{width:min(650px,100%);max-height:90vh;overflow:auto;background:#171724;border:1px solid #38384d;border-radius:20px;padding:20px}
-
-.dialoghead{display:flex;justify-content:space-between;align-items:center;gap:12px}
-
-.dialog h2{margin:0 0 15px}
-
-.close{background:#29293a;border:0;color:white;border-radius:9px;padding:8px 11px}
-
+.dialog{
+  width:min(650px,100%);max-height:90vh;overflow:auto;
+  background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;
+  box-shadow:0 24px 60px rgba(15,23,42,.22);
+}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dialog h2{margin:0;font-size:22px}
+.close-btn{
+  background:#f1f5f9;border:1px solid var(--line);color:#0f172a;
+  border-radius:10px;padding:6px 11px;font-weight:700;
+}
 .field{display:flex;flex-direction:column;gap:6px;margin:12px 0}
-
-.field label{font-size:13px;color:#c4c4d2}
-
-.field input,.field select,.field textarea{background:#0e0e17;color:white;border:1px solid #39394c;border-radius:10px;padding:12px;width:100%;outline:none}
-
-.field textarea{min-height:75px;resize:vertical}
-
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-
-.adminlist{display:flex;flex-direction:column;gap:9px;margin-top:16px}
-
-.adminitem{display:flex;align-items:center;gap:10px;padding:9px;background:#202031;border-radius:11px}
-
-.adminitem img{width:48px;height:48px;object-fit:cover;border-radius:8px}
-
-.adminitem .grow{flex:1;min-width:0}
-
-.adminitem small{display:block;color:var(--muted)}
-
-.tiny{padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:#29293a;color:white}
-
-.danger{color:#ff8d9c}
-
-.note{background:#282238;border:1px solid #51406c;border-radius:11px;padding:11px;color:#d6cbea;font-size:12px;line-height:1.5}
-
-.status-msg{padding:10px 12px;border-radius:10px;font-size:13px;margin:10px 0;display:none}
-
-.status-msg.ok{display:block;background:#163829;border:1px solid #20c879;color:#9ef5c8}
-
-.status-msg.err{display:block;background:#3a1820;border:1px solid #ff5a76;color:#ffb4c1}
-
+.field label{font-size:14px;font-weight:600;color:#334155}
+.field input,.field textarea{
+  background:#f8fafc;color:#0f172a;border:1px solid #cbd5e1;
+  border-radius:12px;padding:11px 13px;width:100%;outline:none;
+}
+.field input:focus,.field textarea:focus{border-color:var(--blue);background:#fff}
+.field textarea{min-height:76px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-primary-sm{
+  background:var(--blue);color:#fff;border:0;border-radius:12px;
+  padding:10px 16px;font-weight:700;
+}
+.btn-sec-sm{
+  background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;
+  border-radius:12px;padding:10px 14px;font-weight:600;
+}
+.note-box{
+  background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;
+  border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.5;margin-top:12px;
+}
+.status-msg{padding:10px 12px;border-radius:11px;font-size:13px;margin:10px 0;display:none}
+.status-msg.ok{display:block;background:#dcfce7;border:1px solid #86efac;color:#166534}
+.status-msg.err{display:block;background:#fee2e2;border:1px solid #fca5a5;color:#991b1b}
+.admin-list{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.admin-row{
+  display:flex;align-items:center;gap:10px;padding:9px 11px;
+  background:#f8fafc;border:1px solid var(--line);border-radius:13px;
+}
+.admin-row img{width:46px;height:46px;object-fit:cover;border-radius:9px}
+.admin-row .grow{flex:1;min-width:0}
+.admin-row small{display:block;color:var(--muted)}
+.tiny-btn{padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:600}
+.tiny-del{color:#dc2626;border-color:#fecaca;background:#fef2f2}
 .hidden{display:none!important}
 
-
-
-@media(max-width:850px){
-
-  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-
-  .hero{grid-template-columns:1fr;padding-top:32px}
-
-  .hero-art{min-height:170px}
-
+@media(max-width:900px){
+  .prod-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-
-@media(max-width:600px){
-
-  .nav{padding:12px 14px}
-
-  .brand{font-size:18px}
-
-  .nav .btn{padding:9px 11px;font-size:12px}
-
-  .hero{padding:30px 15px 20px;gap:17px}
-
-  .wrap{padding:10px 14px 55px}
-
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-
-  .pbody{padding:10px}
-
-  .pbody h3{font-size:13px}
-
-  .price{font-size:17px}
-
-  .orderrow{flex-direction:column}
-
-  .orderrow .btn{width:100%}
-
-  .formgrid{grid-template-columns:1fr}
-
-  .sectionhead h2{font-size:21px}
-
+@media(max-width:640px){
+  .prod-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .cat-strip{gap:10px}
+  .cat-card{padding:8px;border-radius:15px}
+  .cat-name{font-size:16px}
+  .prod-title{font-size:18px}
+  .price-now{font-size:18px}
+  .form-grid{grid-template-columns:1fr}
 }
-
 </style>
-
 </head>
-
 <body>
 
-
-
 <header class="topbar">
-
   <nav class="nav">
-
-    <a class="brand" href="#home">FIGURE <span>NOVA</span></a>
-
-    <div class="navright">
-
-      <a class="btn btn-outline" href="#products">Shop</a>
-
+    <a class="brand-box" href="#home">
+      <div class="logo-badge" id="brandLogo">FN<span>*</span></div>
+      <span class="brand-title">FIGURE NOVA</span>
+    </a>
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="toggleSearch()" aria-label="Search" title="খুঁজুন">🔍</button>
+      <button class="icon-btn" onclick="openAdmin()" aria-label="Admin" title="অ্যাডমিন">👤</button>
+      <a class="icon-btn" href="#featured" aria-label="Shop" title="পণ্যসমূহ">🛍️</a>
     </div>
-
   </nav>
-
+  <div class="search-drawer" id="searchDrawer">
+    <input id="search" class="search-input" placeholder="আপনার পছন্দের পণ্য খুঁজুন..." oninput="renderAll()">
+  </div>
 </header>
 
-
-
-<main id="home">
-
-  <section class="hero">
-
-    <div>
-
-      <div class="eyebrow">Gadgets · Figures · Unique Items</div>
-
-      <h1>Find Your Next<br><em>Favorite Thing.</em></h1>
-
-      <p>Discover cool gadgets, smart accessories, collectible figures and unique finds — all in one place.</p>
-
-      <a href="#products" class="btn btn-primary">Explore Products&nbsp; →</a>
-
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <h1>
+      আপনার পছন্দের পণ্য<br>
+      খুঁজে নিন <span class="hand-brand">Figure Nova</span>
+    </h1>
+    <p class="hero-sub">
+      ট্রেন্ডি গ্যাজেট, কিউট অ্যাক্সেসরিজ, অ্যানিমে ফিগার এবং ইউনিক গিফট আইটেম — সব এক জায়গায়।
+    </p>
+    <div class="cta-row">
+      <a href="#featured" class="btn-pill btn-shop">এখনই শপ করুন →</a>
+      <a href="#featured" class="btn-pill btn-new" onclick="filterNew()">✨ নতুন পণ্য</a>
     </div>
+  </div>
+</section>
 
-    <div class="hero-art">
+<main class="container">
+  <div class="sec-head">
+    <h2 class="sec-title">ক্যাটাগরি <span class="accent-word">দেখুন</span></h2>
+    <button class="see-all" onclick="setCategory('All')">সব পণ্য →</button>
+  </div>
+  <div class="cat-strip" id="categoryStrip"></div>
 
-      <div>
-
-        <strong>FIGURE<br>NOVA</strong>
-
-        <small>YOUR WORLD OF COOL FINDS</small>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-
-  <section class="wrap" id="products">
-
-    <div class="sectionhead">
-
-      <div>
-
-        <div class="eyebrow">Our collection</div>
-
-        <h2>Shop Products</h2>
-
-      </div>
-
-      <span class="muted" id="count">0 products</span>
-
-    </div>
-
-    <div class="toolbar">
-
-      <input id="search" class="search" placeholder="Search products..." oninput="renderProducts()">
-
-      <div class="filters" id="filters"></div>
-
-    </div>
-
-    <div class="grid" id="productGrid"></div>
-
-  </section>
-
+  <div class="sec-head" id="featured">
+    <h2 class="sec-title">ফিচার্ড <span class="accent-word">পণ্য</span></h2>
+    <span class="see-all" id="productCount" style="cursor:default">০টি পণ্য</span>
+  </div>
+  <div class="prod-grid" id="productGrid"></div>
 </main>
 
-
-
 <footer class="footer">
-
   <b>FIGURE NOVA</b>
-
   <p>Gadgets · Figures · Unique Items</p>
-
-  <p>Order directly through WhatsApp or Facebook Messenger.</p>
-
-  <button class="btn btn-outline" onclick="openAdmin()">Admin Login</button>
-
+  <p>WhatsApp অথবা Facebook Messenger-এ সরাসরি অর্ডার করুন।</p>
+  <button class="admin-link-btn" onclick="openAdmin()">Admin Login</button>
   <p>© <span id="year"></span> FIGURE NOVA</p>
-
 </footer>
 
-
-
-<div class="contact-float">
-
-  <a class="floatbtn wa" id="floatWa" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a>
-
-  <a class="floatbtn ms" id="floatMs" target="_blank" rel="noopener" aria-label="Messenger">✉</a>
-
+<div class="float-help">
+  <a class="help-btn help-wa" id="floatWa" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a>
+  <a class="help-btn help-ms" id="floatMs" target="_blank" rel="noopener" aria-label="Messenger">✉</a>
 </div>
-
-
 
 <div class="modal" id="adminModal" onclick="if(event.target===this)closeAdmin()">
-
   <div class="dialog">
-
-    <div class="dialoghead">
-
+    <div class="dialog-head">
       <h2>FIGURE NOVA · Admin</h2>
-
-      <button class="close" onclick="closeAdmin()">✕</button>
-
+      <button class="close-btn" onclick="closeAdmin()">✕</button>
     </div>
-
-
 
     <div id="loginView">
-
-      <p class="muted">Enter your admin password to manage products.</p>
-
+      <p style="color:var(--muted);margin:10px 0 6px">পণ্য পরিচালনা করতে অ্যাডমিন পাসওয়ার্ড দিন।</p>
       <div id="loginStatus" class="status-msg"></div>
-
       <div class="field">
-
         <label>Admin password</label>
-
-        <input type="password" id="adminPass" placeholder="Enter password" onkeydown="if(event.key==='Enter')login()">
-
+        <input type="password" id="adminPass" placeholder="পাসওয়ার্ড লিখুন" onkeydown="if(event.key==='Enter')login()">
       </div>
-
-      <button class="btn btn-primary" onclick="login()">Login</button>
-
-      <p class="muted" style="margin-top:12px">Admin Access Only</p>
-
+      <button class="btn-primary-sm" onclick="login()">Login</button>
     </div>
-
-
 
     <div id="dashboard" class="hidden">
-
-      <div class="note">
-
-        <b>How to publish to all devices:</b> Add or edit your products here, then click <b>Copy Products Code</b> below and paste it into <code>DEFAULT_PRODUCTS</code> inside your GitHub <code>index.html</code> file so visitors on every phone can see them!
-
+      <div class="note-box">
+        <b>সব মোবাইলে দেখানোর নিয়ম:</b> লোগো বা পণ্য যোগ/এডিট করে নিচে <b>Copy Products Code</b> চাপুন এবং GitHub-এর <code>index.html</code> ফাইলে <code>DEFAULT_PRODUCTS</code> অংশে পেস্ট করে Commit করুন।
       </div>
-
       <div id="dashStatus" class="status-msg"></div>
 
-
-
-      <div class="sectionhead">
-
-        <h2 id="formTitle">Add a product</h2>
-
-        <button class="tiny" onclick="logout()">Log out</button>
-
+      <div class="field">
+        <label>Page Logo URL (লোগোর ছবির লিংক)</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input id="logoInput" placeholder="https://res.cloudinary.com/.../logo.jpg" style="flex:1;min-width:200px">
+          <button class="btn-sec-sm" type="button" onclick="saveLogoUrl()">লোগো সেভ করুন</button>
+        </div>
       </div>
 
-
+      <div class="sec-head" style="margin-top:16px">
+        <h3 id="formTitle" style="margin:0;font-size:19px">নতুন পণ্য যোগ করুন</h3>
+        <button class="tiny-btn" onclick="logout()">Log out</button>
+      </div>
 
       <input type="hidden" id="editId">
-
-      <div class="formgrid">
-
+      <div class="form-grid">
         <div class="field">
-
           <label>Product name *</label>
-
-          <input id="pName" placeholder="e.g. RGB Gaming Headset">
-
+          <input id="pName" placeholder="যেমন: Tulip Night Light">
         </div>
-
         <div class="field">
-
           <label>Price (৳) *</label>
-
-          <input id="pPrice" type="number" min="0" placeholder="e.g. 1250">
-
+          <input id="pPrice" type="number" min="0" placeholder="যেমন: 450">
         </div>
-
       </div>
 
-
-
-      <div class="formgrid">
-
+      <div class="form-grid">
         <div class="field">
-
           <label>Category</label>
-
-          <input id="pCategory" list="categoryOptions" placeholder="e.g. Mobile Gadgets">
-
-          <datalist id="categoryOptions">
-
+          <input id="pCategory" list="catList" placeholder="যেমন: Room Decor">
+          <datalist id="catList">
+            <option>Room Decor</option>
+            <option>Action Figure</option>
             <option>Mobile Gadgets</option>
-
-            <option>Earbuds & Headphones</option>
-
-            <option>Smart Watch</option>
-
-            <option>Gaming Accessories</option>
-
-            <option>LED & Smart Lights</option>
-
-            <option>Anime Figure & Toys</option>
-
-            <option>Home Gadgets</option>
-
-            <option>Unique Gift Items</option>
-
+            <option>Unique Gift</option>
           </datalist>
-
         </div>
-
         <div class="field">
-
           <label>Image URL</label>
-
-          <input id="pImage" placeholder="Paste image link (https://...)">
-
+          <input id="pImage" placeholder="https://...">
         </div>
-
       </div>
-
-
 
       <div class="field">
-
-        <label>Short description (optional)</label>
-
-        <textarea id="pDesc" placeholder="Product details..."></textarea>
-
+        <label>Short description</label>
+        <textarea id="pDesc" placeholder="পণ্যের সংক্ষিপ্ত বিবরণ..."></textarea>
       </div>
-
-
 
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-
-        <button class="btn btn-primary" onclick="saveProduct()">Save product</button>
-
-        <button class="btn btn-outline" onclick="resetForm()">Clear</button>
-
-        <button class="btn btn-outline" onclick="copyProductsData()">Copy Products Code</button>
-
+        <button class="btn-primary-sm" onclick="saveProduct()">Save product</button>
+        <button class="btn-sec-sm" onclick="resetForm()">Clear</button>
+        <button class="btn-sec-sm" onclick="copyProductsData()">Copy Products Code</button>
       </div>
 
+      <textarea id="exportBox" class="hidden" readonly style="width:100%;height:92px;margin-top:10px;background:#0f172a;color:#86efac;border-radius:12px;padding:10px;font-size:12px"></textarea>
 
-
-      <textarea id="exportBox" class="hidden" readonly style="width:100%;height:90px;margin-top:10px;background:#0e0e17;color:#9ef5c8;border:1px solid #39394c;border-radius:10px;padding:10px;font-size:12px"></textarea>
-
-
-
-      <div class="sectionhead">
-
-        <h2>Manage products</h2>
-
-        <span class="muted" id="adminCount"></span>
-
+      <div class="sec-head" style="margin-top:18px">
+        <h3 style="margin:0;font-size:19px">সব পণ্য</h3>
+        <span style="font-size:13px;color:var(--muted)" id="adminCount"></span>
       </div>
-
-      <div class="adminlist" id="adminList"></div>
-
+      <div class="admin-list" id="adminList"></div>
     </div>
-
   </div>
-
 </div>
 
-
-
 <script>
-
 const WHATSAPP = '8801877049699';
-
 const MESSENGER = 'https://www.facebook.com/profile.php?id=61596341202718&from_xma_click=1';
-
 const STORAGE = 'figureNovaProductsV1';
-
+const LOGO_STORAGE = 'figureNovaLogoV1';
+const LIKES_KEY = 'figureNovaLikesV1';
 const ADMIN_PASS = '@1Ajmain1@';
-
-
+const DEFAULT_LOGO = '';
 
 const DEFAULT_PRODUCTS = [
-
   {
-
     "id": "1796572872506",
-
     "name": "Trendy Tulip Flower Sea Night Light Handmade DIY Cube Atmosphere Lamp Ornament Event Small Gift",
-
     "price": 450,
-
     "category": "Home & Room Decor / Gadgets & Decor",
-
     "image": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/2837",
-
     "desc": "Modern geometric acrylic ambient night light (approx. 10 × 10 × 10 cm) with button switch, built-in battery & USB plug-in support (less than or equal to 36V). Ideal for room ambience and gifting. Delivery charge must be paid in advance to confirm order."
-
   }
-
 ];
 
-
-
 let products = loadProducts();
-
+let likedIds = loadLikes();
+let logoUrl = loadLogo();
 let activeCategory = 'All';
-
 let isLoggedIn = false;
 
-
-
 function loadProducts() {
-
   try {
-
     const saved = JSON.parse(localStorage.getItem(STORAGE));
-
     if (Array.isArray(saved) && saved.length > 0) return saved;
-
   } catch (e) {}
-
   return [...DEFAULT_PRODUCTS];
-
 }
 
+function loadLogo() {
+  try {
+    return localStorage.getItem(LOGO_STORAGE) || DEFAULT_LOGO;
+  } catch (e) {
+    return DEFAULT_LOGO;
+  }
+}
 
+function loadLikes() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(LIKES_KEY));
+    return Array.isArray(saved) ? saved : [];
+  } catch (e) {
+    return [];
+  }
+}
 
 function saveAll() {
-
   localStorage.setItem(STORAGE, JSON.stringify(products));
-
 }
 
-
-
-function showMsg(elId, text, isErr) {
-
-  const el = document.getElementById(elId);
-
-  el.textContent = text;
-
-  el.className = 'status-msg ' + (isErr ? 'err' : 'ok');
-
-  setTimeout(() => { el.className = 'status-msg'; }, 4000);
-
+function saveLikes() {
+  localStorage.setItem(LIKES_KEY, JSON.stringify(likedIds));
 }
-
-
 
 function escapeHTML(s = '') {
-
   return String(s).replace(/[&<>"']/g, c => ({
-
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-
   }[c]));
-
 }
-
-
 
 function money(n) {
-
   return '৳' + Number(n || 0).toLocaleString('en-BD');
-
 }
 
+function renderLogo() {
+  const el = document.getElementById('brandLogo');
+  if (logoUrl) {
+    el.innerHTML = `<img src="${escapeHTML(logoUrl)}" alt="FIGURE NOVA Logo" onerror="this.parentElement.innerHTML='FN<span>*</span>'">`;
+  } else {
+    el.innerHTML = `FN<span>*</span>`;
+  }
+  const input = document.getElementById('logoInput');
+  if (input && !input.value) input.value = logoUrl;
+}
 
+function saveLogoUrl() {
+  const val = document.getElementById('logoInput').value.trim();
+  if (val && !/^https?:\/\//i.test(val)) {
+    showMsg('dashStatus', 'লোগোর লিংকটি https:// দিয়ে শুরু হতে হবে।', true);
+    return;
+  }
+  logoUrl = val;
+  localStorage.setItem(LOGO_STORAGE, logoUrl);
+  renderLogo();
+  showMsg('dashStatus', 'লোগো সেভ হয়েছে!', false);
+}
 
 function orderLink(p, platform) {
-
   const msg = `Hello FIGURE NOVA! I want to order: ${p.name} (${money(p.price)}). Please share details.`;
-
-  return platform === 'wa' ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}` : MESSENGER;
-
+  return platform === 'wa'
+    ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`
+    : MESSENGER;
 }
 
-
-
-function renderFilters() {
-
-  const cats = ['All', ...new Set(products.map(p => p.category).filter(Boolean))];
-
-  if (!cats.includes(activeCategory)) activeCategory = 'All';
-
-  document.getElementById('filters').innerHTML = cats.map(c =>
-
-    `<button class="chip ${activeCategory === c ? 'active' : ''}" onclick="setCategory('${escapeHTML(c).replace(/'/g, "\\'")}')">${escapeHTML(c)}</button>`
-
-  ).join('');
-
+function toggleSearch() {
+  const drawer = document.getElementById('searchDrawer');
+  drawer.classList.toggle('open');
+  if (drawer.classList.contains('open')) {
+    document.getElementById('search').focus();
+  }
 }
 
+function filterNew() {
+  activeCategory = 'All';
+  document.getElementById('search').value = '';
+  renderAll();
+}
 
+function setCategory(cat) {
+  activeCategory = cat;
+  renderAll();
+}
 
-function setCategory(c) {
-
-  activeCategory = c;
-
+function toggleLike(id) {
+  if (likedIds.includes(id)) {
+    likedIds = likedIds.filter(x => x !== id);
+  } else {
+    likedIds.push(id);
+  }
+  saveLikes();
   renderProducts();
-
 }
 
+function shareProduct(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  const shareText = `${p.name} — ${money(p.price)} | FIGURE NOVA`;
+  if (navigator.share) {
+    navigator.share({ title: p.name, text: shareText, url: location.href }).catch(() => {});
+  } else {
+    navigator.clipboard?.writeText(`${shareText} (${location.href})`);
+    alert('পণ্যের তথ্য কপি হয়েছে!');
+  }
+}
 
+function renderCategories() {
+  const uniqueCats = [...new Set(products.map(p => p.category).filter(Boolean))];
+  const cards = uniqueCats.slice(0, 3).map((cat, idx) => {
+    const sample = products.find(p => p.category === cat);
+    const badgeText = idx === 0 ? 'জনপ্রিয়' : (idx === 2 ? 'নতুন' : '');
+    return `
+      <div class="cat-card ${activeCategory === cat ? 'active' : ''}" onclick="setCategory('${escapeHTML(cat).replace(/'/g, "\\'")}')">
+        <div class="cat-thumb">
+          ${badgeText ? `<span class="cat-badge">${badgeText}</span>` : ''}
+          ${sample && sample.image
+            ? `<img src="${escapeHTML(sample.image)}" alt="${escapeHTML(cat)}" loading="lazy" onerror="this.outerHTML='✦'">`
+            : '✦'}
+        </div>
+        <div class="cat-name">${escapeHTML(cat)}</div>
+      </div>
+    `;
+  });
+
+  while (cards.length < 3) {
+    const num = cards.length + 1;
+    cards.push(`
+      <div class="cat-card ${activeCategory === 'All' ? 'active' : ''}" onclick="setCategory('All')">
+        <div class="cat-thumb">✨</div>
+        <div class="cat-name">Collection ${num}</div>
+      </div>
+    `);
+  }
+  document.getElementById('categoryStrip').innerHTML = cards.join('');
+}
 
 function renderProducts() {
-
-  renderFilters();
-
-  const q = document.getElementById('search').value.toLowerCase().trim();
-
-  const shown = products.filter(p =>
-
+  const q = (document.getElementById('search')?.value || '').toLowerCase().trim();
+  const list = products.filter(p =>
     (activeCategory === 'All' || p.category === activeCategory) &&
-
     (`${p.name} ${p.category} ${p.desc || ''}`).toLowerCase().includes(q)
-
   );
 
-  document.getElementById('count').textContent = `${shown.length} product${shown.length === 1 ? '' : 's'}`;
-
+  document.getElementById('productCount').textContent = `${list.length}টি পণ্য`;
   const grid = document.getElementById('productGrid');
-
-  if (!shown.length) {
-
-    grid.innerHTML = '<div class="empty">No products yet. Please check back soon!</div>';
-
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty-box">কোনো পণ্য পাওয়া যায়নি। নতুন পণ্য শীঘ্রই আসছে!</div>';
     return;
-
   }
 
-  grid.innerHTML = shown.map(p => `
-
-    <article class="product">
-
-      ${p.image
-
-        ? `<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.outerHTML='<div class=\\'placeholder\\'>✦</div>'">`
-
-        : '<div class="placeholder">✦</div>'}
-
-      <div class="pbody">
-
-        <div class="cat">${escapeHTML(p.category || 'Featured')}</div>
-
-        <h3>${escapeHTML(p.name)}</h3>
-
-        ${p.desc ? `<div class="muted">${escapeHTML(p.desc)}</div>` : ''}
-
-        <div class="price">${money(p.price)}</div>
-
-        <div class="orderrow">
-
-          <a class="btn btn-primary" target="_blank" rel="noopener" href="${orderLink(p, 'wa')}">WhatsApp</a>
-
-          <a class="btn btn-outline" target="_blank" rel="noopener" href="${MESSENGER}">Messenger</a>
-
+  grid.innerHTML = list.map((p, idx) => {
+    const isLiked = likedIds.includes(p.id);
+    const tag = idx === 0 ? 'ট্রেন্ডিং' : '';
+    return `
+      <article class="prod-card">
+        <div class="prod-img-wrap">
+          ${tag ? `<span class="tag-pill">${tag}</span>` : ''}
+          ${p.image
+            ? `<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.outerHTML='<div class=\\'prod-ph\\'>✦</div>'">`
+            : '<div class="prod-ph">✦</div>'}
+          <div class="float-actions">
+            <button class="circle-act ${isLiked ? 'liked' : ''}" onclick="toggleLike('${p.id}')" aria-label="Like">♥</button>
+            <button class="circle-act" onclick="shareProduct('${p.id}')" aria-label="Share">⤴</button>
+          </div>
         </div>
-
-      </div>
-
-    </article>
-
-  `).join('');
-
+        <div class="prod-body">
+          <h3 class="prod-title">${escapeHTML(p.name)}</h3>
+          ${p.desc ? `<div class="prod-desc">${escapeHTML(p.desc)}</div>` : ''}
+          <div class="price-row">
+            <span class="price-now">${money(p.price)}</span>
+          </div>
+          <div class="order-btns">
+            <a class="btn-wa" target="_blank" rel="noopener" href="${orderLink(p, 'wa')}">WhatsApp</a>
+            <a class="btn-ms" target="_blank" rel="noopener" href="${MESSENGER}">Messenger</a>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
 }
 
+function renderAll() {
+  renderLogo();
+  renderCategories();
+  renderProducts();
+}
 
+function showMsg(elId, text, isErr) {
+  const el = document.getElementById(elId);
+  el.textContent = text;
+  el.className = 'status-msg ' + (isErr ? 'err' : 'ok');
+  setTimeout(() => { el.className = 'status-msg'; }, 4000);
+}
 
 function openAdmin() {
-
   document.getElementById('adminModal').classList.add('show');
-
-  if (isLoggedIn) {
-
-    showDashboard();
-
-  } else {
-
-    document.getElementById('adminPass').focus();
-
-  }
-
+  if (isLoggedIn) showDashboard();
+  else document.getElementById('adminPass').focus();
 }
-
-
 
 function closeAdmin() {
-
   document.getElementById('adminModal').classList.remove('show');
-
 }
-
-
 
 function login() {
-
-  const inputPass = document.getElementById('adminPass').value;
-
-  if (inputPass === ADMIN_PASS) {
-
+  if (document.getElementById('adminPass').value === ADMIN_PASS) {
     isLoggedIn = true;
-
     document.getElementById('adminPass').value = '';
-
     showDashboard();
-
   } else {
-
-    showMsg('loginStatus', 'Incorrect password. Please try again.', true);
-
+    showMsg('loginStatus', 'পাসওয়ার্ড সঠিক নয়। আবার চেষ্টা করুন।', true);
   }
-
 }
-
-
 
 function showDashboard() {
-
   document.getElementById('loginView').classList.add('hidden');
-
   document.getElementById('dashboard').classList.remove('hidden');
-
+  document.getElementById('logoInput').value = logoUrl;
   renderAdmin();
-
 }
-
-
 
 function logout() {
-
   isLoggedIn = false;
-
   document.getElementById('dashboard').classList.add('hidden');
-
   document.getElementById('loginView').classList.remove('hidden');
-
 }
-
-
 
 function resetForm() {
-
   ['editId', 'pName', 'pPrice', 'pCategory', 'pImage', 'pDesc'].forEach(id => document.getElementById(id).value = '');
-
-  document.getElementById('formTitle').textContent = 'Add a product';
-
+  document.getElementById('formTitle').textContent = 'নতুন পণ্য যোগ করুন';
 }
-
-
 
 function saveProduct() {
-
   const name = document.getElementById('pName').value.trim();
-
   const price = document.getElementById('pPrice').value;
-
   const category = document.getElementById('pCategory').value.trim() || 'Featured';
-
   const image = document.getElementById('pImage').value.trim();
-
   const desc = document.getElementById('pDesc').value.trim();
-
   const id = document.getElementById('editId').value;
 
-
-
   if (!name || price === '' || Number(price) < 0) {
-
-    showMsg('dashStatus', 'Please enter product name and a valid price.', true);
-
+    showMsg('dashStatus', 'পণ্যের নাম এবং সঠিক দাম লিখুন।', true);
     return;
-
   }
-
   if (image && !/^https?:\/\//i.test(image)) {
-
-    showMsg('dashStatus', 'Image URL must start with http:// or https://', true);
-
+    showMsg('dashStatus', 'ছবির লিংকটি http:// অথবা https:// দিয়ে শুরু হতে হবে।', true);
     return;
-
   }
-
-
 
   if (id) {
-
     products = products.map(p => p.id === id ? { ...p, name, price: Number(price), category, image, desc } : p);
-
   } else {
-
     products.unshift({ id: String(Date.now()), name, price: Number(price), category, image, desc });
-
   }
 
-
-
   saveAll();
-
   resetForm();
-
-  renderProducts();
-
+  renderAll();
   renderAdmin();
-
-  showMsg('dashStatus', 'Product saved! Click "Copy Products Code" to publish to all devices.', false);
-
+  showMsg('dashStatus', 'পণ্য সেভ হয়েছে! সবার ফোনে দেখাতে "Copy Products Code" চাপুন।', false);
 }
-
-
 
 function editProduct(id) {
-
   const p = products.find(x => x.id === id);
-
   if (!p) return;
-
   document.getElementById('editId').value = p.id;
-
   document.getElementById('pName').value = p.name;
-
   document.getElementById('pPrice').value = p.price;
-
   document.getElementById('pCategory').value = p.category;
-
   document.getElementById('pImage').value = p.image || '';
-
   document.getElementById('pDesc').value = p.desc || '';
-
-  document.getElementById('formTitle').textContent = 'Edit product';
-
+  document.getElementById('formTitle').textContent = 'পণ্য এডিট করুন';
   document.querySelector('.dialog').scrollTo({ top: 0, behavior: 'smooth' });
-
 }
-
-
 
 function deleteProduct(id) {
-
   products = products.filter(p => p.id !== id);
-
   saveAll();
-
-  renderProducts();
-
+  renderAll();
   renderAdmin();
-
-  showMsg('dashStatus', 'Product deleted.', false);
-
+  showMsg('dashStatus', 'পণ্য মুছে ফেলা হয়েছে।', false);
 }
-
-
 
 function copyProductsData() {
-
   const codeText = `const DEFAULT_PRODUCTS = ${JSON.stringify(products, null, 2)};`;
-
   const box = document.getElementById('exportBox');
-
   box.value = codeText;
-
   box.classList.remove('hidden');
-
   box.select();
-
   navigator.clipboard?.writeText(codeText);
-
-  showMsg('dashStatus', 'Copied! Now paste this over "const DEFAULT_PRODUCTS = [];" in GitHub.', false);
-
+  showMsg('dashStatus', 'কপি হয়েছে! এবার GitHub-এ DEFAULT_PRODUCTS অংশে পেস্ট করে Commit করুন।', false);
 }
-
-
 
 function renderAdmin() {
-
-  document.getElementById('adminCount').textContent = `${products.length} total`;
-
+  document.getElementById('adminCount').textContent = `মোট ${products.length}টি`;
   document.getElementById('adminList').innerHTML = products.length ? products.map(p => `
-
-    <div class="adminitem">
-
+    <div class="admin-row">
       ${p.image
-
         ? `<img src="${escapeHTML(p.image)}" alt="">`
-
-        : '<div class="placeholder" style="width:48px;min-width:48px;aspect-ratio:1;font-size:20px;border-radius:8px">✦</div>'}
-
+        : '<div class="prod-ph" style="width:46px;height:46px;border-radius:9px;font-size:18px">✦</div>'}
       <div class="grow">
-
         <b>${escapeHTML(p.name)}</b>
-
         <small>${money(p.price)} · ${escapeHTML(p.category)}</small>
-
       </div>
-
-      <button class="tiny" onclick="editProduct('${p.id}')">Edit</button>
-
-      <button class="tiny danger" onclick="deleteProduct('${p.id}')">Delete</button>
-
+      <button class="tiny-btn" onclick="editProduct('${p.id}')">Edit</button>
+      <button class="tiny-btn tiny-del" onclick="deleteProduct('${p.id}')">Delete</button>
     </div>
-
-  `).join('') : '<div class="empty">No products added yet.</div>';
-
+  `).join('') : '<div class="empty-box">এখনো কোনো পণ্য যোগ করা হয়নি।</div>';
 }
 
-
-
 document.getElementById('floatWa').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hello FIGURE NOVA! I want to know about your products.')}`;
-
 document.getElementById('floatMs').href = MESSENGER;
-
 document.getElementById('year').textContent = new Date().getFullYear();
+renderAll();
 
-renderProducts();
-
-
-
-window.addEventListener("DOMContentLoaded", function () {
-
+window.addEventListener("DOMContentLoaded", () => {
   if (location.hash === "#admin") openAdmin();
-
 });
-
-window.addEventListener("hashchange", function () {
-
+window.addEventListener("hashchange", () => {
   if (location.hash === "#admin") openAdmin();
-
 });
-
 </script>
-
 </body>
-
 </html>
