@@ -41,4 +41,14 @@ function deleteProduct(id){if(!confirm('Delete this product?'))return;products=p
 function renderAdmin(){document.getElementById('adminCount').textContent=`${products.length} total`;document.getElementById('adminList').innerHTML=products.length?products.map(p=>`<div class="adminitem">${p.image?`<img src="${escapeHTML(p.image)}" alt="">`:'<div class="placeholder" style="width:48px;min-width:48px;aspect-ratio:1;font-size:20px;border-radius:8px">✦</div>'}<div class="grow"><b>${escapeHTML(p.name)}</b><small>${money(p.price)} · ${escapeHTML(p.category)}</small></div><button class="tiny" onclick="editProduct('${p.id}')">Edit</button><button class="tiny danger" onclick="deleteProduct('${p.id}')">Delete</button></div>`).join(''):'<div class="empty">No products added yet.</div>'}
 function changePassword(){let p=document.getElementById('newPass').value;if(p.length<4){alert('Password must be at least 4 characters.');return}localStorage.setItem(PASSKEY,p);document.getElementById('newPass').value='';alert('Password updated on this device.')}
 document.getElementById('floatWa').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hello FIGURE NOVA! I want to know about your products.')}`;document.getElementById('floatMs').href=MESSENGER;document.getElementById('year').textContent=new Date().getFullYear();renderProducts();
+window.addEventListener("DOMContentLoaded", function () {
+  if (location.hash === "#admin" && typeof openAdmin === "function") {
+    openAdmin();
+  }
+});
+window.addEventListener("hashchange", function () {
+  if (location.hash === "#admin" && typeof openAdmin === "function") {
+    openAdmin();
+  }
+});
 </script></body></html>
