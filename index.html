@@ -1,54 +1,472 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10101a"><meta name="description" content="FIGURE NOVA — Gadgets, figures and unique finds.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10101a">
+<meta name="description" content="FIGURE NOVA — Gadgets, figures and unique finds.">
 <title>FIGURE NOVA | Gadgets & More</title>
 <style>
-:root{--bg:#0b0b12;--panel:#151522;--panel2:#1d1d2c;--text:#f7f7fb;--muted:#a6a6b8;--line:#2b2b3d;--pink:#ff4fa3;--violet:#8b6cff;--green:#20c879}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input,select,textarea{font:inherit}button,a{cursor:pointer}a{color:inherit;text-decoration:none}.topbar{background:#11111b;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.nav{max-width:1180px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-weight:950;letter-spacing:1.7px;font-size:22px}.brand span{color:var(--pink)}.navright{display:flex;gap:9px;align-items:center}.btn{border:0;border-radius:12px;padding:11px 15px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn-primary{background:linear-gradient(110deg,var(--pink),var(--violet));color:white}.btn-outline{background:transparent;border:1px solid var(--line);color:var(--text)}.hero{max-width:1180px;margin:auto;padding:48px 20px 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}.eyebrow{color:#ff83bc;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:850}.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.02;margin:13px 0}.hero h1 em{font-style:normal;background:linear-gradient(90deg,#ff5da9,#9d80ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);line-height:1.7;max-width:510px}.hero-art{min-height:250px;border:1px solid #34304b;border-radius:28px;background:radial-gradient(circle at 70% 25%,#5a3278 0,#25203c 34%,#151522 72%);display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;overflow:hidden}.hero-art strong{font-size:clamp(30px,5vw,55px);letter-spacing:3px;text-shadow:0 8px 30px #000}.hero-art small{display:block;color:#d4c9ff;letter-spacing:3px;margin-top:10px}.wrap{max-width:1180px;margin:auto;padding:12px 20px 70px}.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0 20px}.search{flex:1;min-width:190px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 15px;color:white;outline:none}.filters{display:flex;gap:8px;flex-wrap:wrap}.chip{background:var(--panel);border:1px solid var(--line);border-radius:30px;padding:9px 13px;color:#c8c8d6;font-size:13px}.chip.active{background:#392342;border-color:#b64c91;color:white}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:24px 0 14px}.sectionhead h2{margin:0;font-size:25px}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.product{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden;display:flex;flex-direction:column}.product img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#242434}.placeholder{aspect-ratio:1/1;display:grid;place-items:center;background:linear-gradient(140deg,#29243d,#181824);font-size:42px}.pbody{padding:13px;display:flex;flex-direction:column;gap:8px;flex:1}.cat{color:#c08cff;font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:800}.pbody h3{font-size:15px;margin:0;line-height:1.35}.price{font-weight:900;font-size:19px}.orderrow{display:flex;gap:7px;margin-top:auto}.orderrow .btn{padding:9px 10px;font-size:12px;flex:1}.empty{grid-column:1/-1;text-align:center;padding:45px 15px;background:var(--panel);border:1px dashed var(--line);border-radius:16px;color:var(--muted)}.footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;color:var(--muted);font-size:13px}.footer b{color:white}.contact-float{position:fixed;right:16px;bottom:16px;z-index:4;display:flex;flex-direction:column;gap:9px}.floatbtn{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:white;font-size:20px;box-shadow:0 5px 20px #0008}.wa{background:#16b765}.ms{background:#087cff}
-/* admin */.modal{position:fixed;inset:0;background:#000b;z-index:10;display:none;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.dialog{width:min(650px,100%);max-height:90vh;overflow:auto;background:#171724;border:1px solid #38384d;border-radius:20px;padding:20px}.dialoghead{display:flex;justify-content:space-between;align-items:center;gap:12px}.dialog h2{margin:0 0 15px}.close{background:#29293a;border:0;color:white;border-radius:9px;padding:8px 11px}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:13px;color:#c4c4d2}.field input,.field select,.field textarea{background:#0e0e17;color:white;border:1px solid #39394c;border-radius:10px;padding:12px;width:100%;outline:none}.field textarea{min-height:75px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.adminlist{display:flex;flex-direction:column;gap:9px;margin-top:16px}.adminitem{display:flex;align-items:center;gap:10px;padding:9px;background:#202031;border-radius:11px}.adminitem img{width:48px;height:48px;object-fit:cover;border-radius:8px}.adminitem .grow{flex:1;min-width:0}.adminitem small{display:block;color:var(--muted)}.tiny{padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:#29293a;color:white}.danger{color:#ff8d9c}.note{background:#282238;border:1px solid #51406c;border-radius:11px;padding:11px;color:#d6cbea;font-size:12px;line-height:1.5}.hidden{display:none!important}
-@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:1fr;padding-top:32px}.hero-art{min-height:170px}}@media(max-width:600px){.nav{padding:12px 14px}.brand{font-size:18px}.nav .btn{padding:9px 11px;font-size:12px}.hero{padding:30px 15px 20px;gap:17px}.wrap{padding:10px 14px 55px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pbody{padding:10px}.pbody h3{font-size:13px}.price{font-size:17px}.orderrow{flex-direction:column}.orderrow .btn{width:100%}.formgrid{grid-template-columns:1fr}.sectionhead h2{font-size:21px}}
-</style></head>
+:root{--bg:#0b0b12;--panel:#151522;--panel2:#1d1d2c;--text:#f7f7fb;--muted:#a6a6b8;--line:#2b2b3d;--pink:#ff4fa3;--violet:#8b6cff;--green:#20c879}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button,a{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.topbar{background:#11111b;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1180px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:950;letter-spacing:1.7px;font-size:22px}
+.brand span{color:var(--pink)}
+.navright{display:flex;gap:9px;align-items:center}
+.btn{border:0;border-radius:12px;padding:11px 15px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn-primary{background:linear-gradient(110deg,var(--pink),var(--violet));color:white}
+.btn-outline{background:transparent;border:1px solid var(--line);color:var(--text)}
+.hero{max-width:1180px;margin:auto;padding:48px 20px 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+.eyebrow{color:#ff83bc;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:850}
+.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.02;margin:13px 0}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#ff5da9,#9d80ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);line-height:1.7;max-width:510px}
+.hero-art{min-height:250px;border:1px solid #34304b;border-radius:28px;background:radial-gradient(circle at 70% 25%,#5a3278 0,#25203c 34%,#151522 72%);display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;overflow:hidden}
+.hero-art strong{font-size:clamp(30px,5vw,55px);letter-spacing:3px;text-shadow:0 8px 30px #000}
+.hero-art small{display:block;color:#d4c9ff;letter-spacing:3px;margin-top:10px}
+.wrap{max-width:1180px;margin:auto;padding:12px 20px 70px}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0 20px}
+.search{flex:1;min-width:190px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 15px;color:white;outline:none}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:30px;padding:9px 13px;color:#c8c8d6;font-size:13px}
+.chip.active{background:#392342;border-color:#b64c91;color:white}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:24px 0 14px}
+.sectionhead h2{margin:0;font-size:25px}
+.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.product{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden;display:flex;flex-direction:column}
+.product img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#242434}
+.placeholder{aspect-ratio:1/1;display:grid;place-items:center;background:linear-gradient(140deg,#29243d,#181824);font-size:42px}
+.pbody{padding:13px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cat{color:#c08cff;font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:800}
+.pbody h3{font-size:15px;margin:0;line-height:1.35}
+.price{font-weight:900;font-size:19px}
+.orderrow{display:flex;gap:7px;margin-top:auto}
+.orderrow .btn{padding:9px 10px;font-size:12px;flex:1}
+.empty{grid-column:1/-1;text-align:center;padding:45px 15px;background:var(--panel);border:1px dashed var(--line);border-radius:16px;color:var(--muted)}
+.footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;color:var(--muted);font-size:13px}
+.footer b{color:white}
+.contact-float{position:fixed;right:16px;bottom:16px;z-index:4;display:flex;flex-direction:column;gap:9px}
+.floatbtn{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:white;font-size:20px;box-shadow:0 5px 20px #0008}
+.wa{background:#16b765}
+.ms{background:#087cff}
+
+/* Admin Modal & Dashboard */
+.modal{position:fixed;inset:0;background:#000b;z-index:10;display:none;align-items:center;justify-content:center;padding:15px}
+.modal.show{display:flex}
+.dialog{width:min(650px,100%);max-height:90vh;overflow:auto;background:#171724;border:1px solid #38384d;border-radius:20px;padding:20px}
+.dialoghead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dialog h2{margin:0 0 15px}
+.close{background:#29293a;border:0;color:white;border-radius:9px;padding:8px 11px}
+.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.field label{font-size:13px;color:#c4c4d2}
+.field input,.field select,.field textarea{background:#0e0e17;color:white;border:1px solid #39394c;border-radius:10px;padding:12px;width:100%;outline:none}
+.field textarea{min-height:75px;resize:vertical}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.adminlist{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.adminitem{display:flex;align-items:center;gap:10px;padding:9px;background:#202031;border-radius:11px}
+.adminitem img{width:48px;height:48px;object-fit:cover;border-radius:8px}
+.adminitem .grow{flex:1;min-width:0}
+.adminitem small{display:block;color:var(--muted)}
+.tiny{padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:#29293a;color:white}
+.danger{color:#ff8d9c}
+.note{background:#282238;border:1px solid #51406c;border-radius:11px;padding:11px;color:#d6cbea;font-size:12px;line-height:1.5}
+.status-msg{padding:10px 12px;border-radius:10px;font-size:13px;margin:10px 0;display:none}
+.status-msg.ok{display:block;background:#163829;border:1px solid #20c879;color:#9ef5c8}
+.status-msg.err{display:block;background:#3a1820;border:1px solid #ff5a76;color:#ffb4c1}
+.hidden{display:none!important}
+
+@media(max-width:850px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero{grid-template-columns:1fr;padding-top:32px}
+  .hero-art{min-height:170px}
+}
+@media(max-width:600px){
+  .nav{padding:12px 14px}
+  .brand{font-size:18px}
+  .nav .btn{padding:9px 11px;font-size:12px}
+  .hero{padding:30px 15px 20px;gap:17px}
+  .wrap{padding:10px 14px 55px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .pbody{padding:10px}
+  .pbody h3{font-size:13px}
+  .price{font-size:17px}
+  .orderrow{flex-direction:column}
+  .orderrow .btn{width:100%}
+  .formgrid{grid-template-columns:1fr}
+  .sectionhead h2{font-size:21px}
+}
+</style>
+</head>
 <body>
-<header class="topbar"><nav class="nav"><a class="brand" href="#home">FIGURE <span>NOVA</span></a><div class="navright"><a class="btn btn-outline" href="#products">Shop</a><button style="display:none" onclick="openAdmin()">Admin Panel</button></div></nav></header>
-<main id="home"><section class="hero"><div><div class="eyebrow">Gadgets · Figures · Unique Items</div><h1>Find Your Next<br><em>Favorite Thing.</em></h1><p>Discover cool gadgets, smart accessories, collectible figures and unique finds — all in one place.</p><a href="#products" class="btn btn-primary">Explore Products&nbsp; →</a></div><div class="hero-art"><div><strong>FIGURE<br>NOVA</strong><small>YOUR WORLD OF COOL FINDS</small></div></div></section>
-<section class="wrap" id="products"><div class="sectionhead"><div><div class="eyebrow">Our collection</div><h2>Shop Products</h2></div><span class="muted" id="count">0 products</span></div><div class="toolbar"><input id="search" class="search" placeholder="Search products..." oninput="renderProducts()"><div class="filters" id="filters"></div></div><div class="grid" id="productGrid"></div></section></main>
-<footer class="footer"><b>FIGURE NOVA</b><p>Gadgets · Figures · Unique Items</p><p>Order directly through WhatsApp or Facebook Messenger.</p><button class="btn btn-outline onclick="openAdmin()">Admin Login</button><p>© <span id="year"></span> FIGURE NOVA</p></footer>
-<div class="contact-float"><a class="floatbtn wa" id="floatWa" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a><a class="floatbtn ms" id="floatMs" target="_blank" rel="noopener" aria-label="Messenger">✉</a></div>
-<div class="modal" id="adminModal" onclick="if(event.target===this)closeAdmin()"><div class="dialog"><div class="dialoghead"><h2>FIGURE NOVA · Admin</h2><button class="close" onclick="closeAdmin()">✕</button></div><div id="loginView"><p class="muted">Enter your admin password to manage products.</p><div class="field"><label>Admin password</label><input type="password" id="adminPass" placeholder="Enter password" onkeydown="if(event.key==='Enter')login()"></div><button class="btn btn-primary" onclick="login()">Login</button><p class="muted">Admin Access Only</p></div><div id="dashboard" class="hidden"><div class="note">Products are saved in this browser on this device. This starter website does not yet sync changes to other devices or visitors. Public hosting + a database is needed for a live shared admin panel.</div><div class="sectionhead"><h2 id="formTitle">Add a product</h2><button class="tiny" onclick="logout()">Log out</button></div><input type="hidden" id="editId"><div class="formgrid"><div class="field"><label>Product name *</label><input id="pName" placeholder="e.g. RGB Gaming Headset"></div><div class="field"><label>Price (৳) *</label><input id="pPrice" type="number" min="0" placeholder="e.g. 1250"></div></div><div class="formgrid"><div class="field"><label>Category</label><input id="pCategory" list="categoryOptions" placeholder="e.g. Mobile Gadgets"><datalist id="categoryOptions"><option>Mobile Gadgets</option><option>Earbuds & Headphones</option><option>Smart Watch</option><option>Gaming Accessories</option><option>LED & Smart Lights</option><option>Anime Figure & Toys</option><option>Home Gadgets</option><option>Unique Gift Items</option></datalist></div><div class="field"><label>Image URL</label><input id="pImage" placeholder="Paste image link (https://...)"></div></div><div class="field"><label>Short description (optional)</label><textarea id="pDesc" placeholder="Product details..."></textarea></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" onclick="saveProduct()">Save product</button><button class="btn btn-outline" onclick="resetForm()">Clear</button></div><div class="sectionhead"><h2>Manage products</h2><span class="muted" id="adminCount"></span></div><div class="adminlist" id="adminList"></div><div class="sectionhead"><h2>Change admin password</h2></div><div class="field"><label>New password</label><input type="password" id="newPass" placeholder="At least 4 characters"></div><button class="btn btn-outline" onclick="changePassword()">Update password</button><p class="muted">Tip: Use image links from your product photos. For a live public shop, connect a database before relying on this admin panel.</p></div></div></div>
+
+<header class="topbar">
+  <nav class="nav">
+    <a class="brand" href="#home">FIGURE <span>NOVA</span></a>
+    <div class="navright">
+      <a class="btn btn-outline" href="#products">Shop</a>
+    </div>
+  </nav>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Gadgets · Figures · Unique Items</div>
+      <h1>Find Your Next<br><em>Favorite Thing.</em></h1>
+      <p>Discover cool gadgets, smart accessories, collectible figures and unique finds — all in one place.</p>
+      <a href="#products" class="btn btn-primary">Explore Products&nbsp; →</a>
+    </div>
+    <div class="hero-art">
+      <div>
+        <strong>FIGURE<br>NOVA</strong>
+        <small>YOUR WORLD OF COOL FINDS</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="products">
+    <div class="sectionhead">
+      <div>
+        <div class="eyebrow">Our collection</div>
+        <h2>Shop Products</h2>
+      </div>
+      <span class="muted" id="count">0 products</span>
+    </div>
+    <div class="toolbar">
+      <input id="search" class="search" placeholder="Search products..." oninput="renderProducts()">
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <b>FIGURE NOVA</b>
+  <p>Gadgets · Figures · Unique Items</p>
+  <p>Order directly through WhatsApp or Facebook Messenger.</p>
+  <button class="btn btn-outline" onclick="openAdmin()">Admin Login</button>
+  <p>© <span id="year"></span> FIGURE NOVA</p>
+</footer>
+
+<div class="contact-float">
+  <a class="floatbtn wa" id="floatWa" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a>
+  <a class="floatbtn ms" id="floatMs" target="_blank" rel="noopener" aria-label="Messenger">✉</a>
+</div>
+
+<div class="modal" id="adminModal" onclick="if(event.target===this)closeAdmin()">
+  <div class="dialog">
+    <div class="dialoghead">
+      <h2>FIGURE NOVA · Admin</h2>
+      <button class="close" onclick="closeAdmin()">✕</button>
+    </div>
+
+    <!-- Login View (No Password Hint Shown) -->
+    <div id="loginView">
+      <p class="muted">Enter your admin password to manage products.</p>
+      <div id="loginStatus" class="status-msg"></div>
+      <div class="field">
+        <label>Admin password</label>
+        <input type="password" id="adminPass" placeholder="Enter password" onkeydown="if(event.key==='Enter')login()">
+      </div>
+      <button class="btn btn-primary" onclick="login()">Login</button>
+      <p class="muted" style="margin-top:12px">Admin Access Only</p>
+    </div>
+
+    <!-- Dashboard View -->
+    <div id="dashboard" class="hidden">
+      <div class="note">
+        <b>How to publish to all devices:</b> Add or edit your products here, then click <b>Copy Products Code</b> below and paste it into <code>DEFAULT_PRODUCTS</code> inside your GitHub <code>index.html</code> file so visitors on every phone can see them!
+      </div>
+      <div id="dashStatus" class="status-msg"></div>
+
+      <div class="sectionhead">
+        <h2 id="formTitle">Add a product</h2>
+        <button class="tiny" onclick="logout()">Log out</button>
+      </div>
+
+      <input type="hidden" id="editId">
+      <div class="formgrid">
+        <div class="field">
+          <label>Product name *</label>
+          <input id="pName" placeholder="e.g. RGB Gaming Headset">
+        </div>
+        <div class="field">
+          <label>Price (৳) *</label>
+          <input id="pPrice" type="number" min="0" placeholder="e.g. 1250">
+        </div>
+      </div>
+
+      <div class="formgrid">
+        <div class="field">
+          <label>Category</label>
+          <input id="pCategory" list="categoryOptions" placeholder="e.g. Mobile Gadgets">
+          <datalist id="categoryOptions">
+            <option>Mobile Gadgets</option>
+            <option>Earbuds & Headphones</option>
+            <option>Smart Watch</option>
+            <option>Gaming Accessories</option>
+            <option>LED & Smart Lights</option>
+            <option>Anime Figure & Toys</option>
+            <option>Home Gadgets</option>
+            <option>Unique Gift Items</option>
+          </datalist>
+        </div>
+        <div class="field">
+          <label>Image URL</label>
+          <input id="pImage" placeholder="Paste image link (https://...)">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Short description (optional)</label>
+        <textarea id="pDesc" placeholder="Product details..."></textarea>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="saveProduct()">Save product</button>
+        <button class="btn btn-outline" onclick="resetForm()">Clear</button>
+        <button class="btn btn-outline" onclick="copyProductsData()">Copy Products Code</button>
+      </div>
+
+      <textarea id="exportBox" class="hidden" readonly style="width:100%;height:90px;margin-top:10px;background:#0e0e17;color:#9ef5c8;border:1px solid #39394c;border-radius:10px;padding:10px;font-size:12px"></textarea>
+
+      <div class="sectionhead">
+        <h2>Manage products</h2>
+        <span class="muted" id="adminCount"></span>
+      </div>
+      <div class="adminlist" id="adminList"></div>
+    </div>
+  </div>
+</div>
+
 <script>
-const WHATSAPP='8801877049699';
-const MESSENGER='https://www.facebook.com/profile.php?id=61596341202718&from_xma_click=1';
-const STORAGE='figureNovaProductsV1',PASSKEY='@1Ajmain1@';
-let products=loadProducts(),activeCategory='All',isLoggedIn=false;
-function loadProducts(){try{return JSON.parse(localStorage.getItem(STORAGE))||[]}catch(e){return []}}
-function saveAll(){localStorage.setItem(STORAGE,JSON.stringify(products))}
-function escapeHTML(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function money(n){return '৳'+Number(n||0).toLocaleString('en-BD')}
-function orderLink(p,platform){let msg=`Hello FIGURE NOVA! I want to order: ${p.name} (${money(p.price)}). Please share details.`;return platform==='wa'?`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`:MESSENGER}
-function renderFilters(){let cats=['All',...new Set(products.map(p=>p.category).filter(Boolean))];if(!cats.includes(activeCategory))activeCategory='All';document.getElementById('filters').innerHTML=cats.map(c=>`<button class="chip ${activeCategory===c?'active':''}" onclick="setCategory('${escapeHTML(c).replace(/'/g,"\\'")}')">${escapeHTML(c)}</button>`).join('')}
-function setCategory(c){activeCategory=c;renderProducts()}
-function renderProducts(){renderFilters();let q=document.getElementById('search').value.toLowerCase().trim();let shown=products.filter(p=>(activeCategory==='All'||p.category===activeCategory)&&(`${p.name} ${p.category} ${p.desc||''}`).toLowerCase().includes(q));document.getElementById('count').textContent=`${shown.length} product${shown.length===1?'':'s'}`;let grid=document.getElementById('productGrid');if(!shown.length){grid.innerHTML='<div class="empty">No products yet. Please check back soon!</div>';return}grid.innerHTML=shown.map(p=>`<article class="product">${p.image?`<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.outerHTML='<div class=\'placeholder\'>✦</div>'">`:'<div class="placeholder">✦</div>'}<div class="pbody"><div class="cat">${escapeHTML(p.category||'Featured')}</div><h3>${escapeHTML(p.name)}</h3>${p.desc?`<div class="muted">${escapeHTML(p.desc)}</div>`:''}<div class="price">${money(p.price)}</div><div class="orderrow"><a class="btn btn-primary" target="_blank" rel="noopener" href="${orderLink(p,'wa')}">WhatsApp</a><a class="btn btn-outline" target="_blank" rel="noopener" href="${MESSENGER}">Messenger</a></div></div></article>`).join('')}
-function openAdmin(){document.getElementById('adminModal').classList.add('show');if(isLoggedIn)showDashboard();else document.getElementById('adminPass').focus()}
-function closeAdmin(){document.getElementById('adminModal').classList.remove('show')}
-function login(){let saved=localStorage.getItem(PASSKEY)||'@1Ajmain1@';if(document.getElementById('adminPass').value===saved){isLoggedIn=true;showDashboard();document.getElementById('adminPass').value=''}else alert('Incorrect password. Please try again.')}
-function showDashboard(){document.getElementById('loginView').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');renderAdmin()}
-function logout(){isLoggedIn=false;document.getElementById('dashboard').classList.add('hidden');document.getElementById('loginView').classList.remove('hidden')}
-function resetForm(){['editId','pName','pPrice','pCategory','pImage','pDesc'].forEach(id=>document.getElementById(id).value='');document.getElementById('formTitle').textContent='Add a product'}
-function saveProduct(){let name=document.getElementById('pName').value.trim(),price=document.getElementById('pPrice').value,category=document.getElementById('pCategory').value.trim()||'Featured',image=document.getElementById('pImage').value.trim(),desc=document.getElementById('pDesc').value.trim(),id=document.getElementById('editId').value;if(!name||price===''||Number(price)<0){alert('Please enter product name and a valid price.');return}if(image&&!/^https?:\/\//i.test(image)){alert('Please enter a valid image URL starting with http:// or https://');return}if(id){products=products.map(p=>p.id===id?{...p,name,price:Number(price),category,image,desc}:p)}else{products.unshift({id:String(Date.now()),name,price:Number(price),category,image,desc})}saveAll();resetForm();renderProducts();renderAdmin();alert('Product saved!')}
-function editProduct(id){let p=products.find(x=>x.id===id);if(!p)return;document.getElementById('editId').value=p.id;document.getElementById('pName').value=p.name;document.getElementById('pPrice').value=p.price;document.getElementById('pCategory').value=p.category;document.getElementById('pImage').value=p.image||'';document.getElementById('pDesc').value=p.desc||'';document.getElementById('formTitle').textContent='Edit product';document.querySelector('.dialog').scrollTo({top:0,behavior:'smooth'})}
-function deleteProduct(id){if(!confirm('Delete this product?'))return;products=products.filter(p=>p.id!==id);saveAll();renderProducts();renderAdmin()}
-function renderAdmin(){document.getElementById('adminCount').textContent=`${products.length} total`;document.getElementById('adminList').innerHTML=products.length?products.map(p=>`<div class="adminitem">${p.image?`<img src="${escapeHTML(p.image)}" alt="">`:'<div class="placeholder" style="width:48px;min-width:48px;aspect-ratio:1;font-size:20px;border-radius:8px">✦</div>'}<div class="grow"><b>${escapeHTML(p.name)}</b><small>${money(p.price)} · ${escapeHTML(p.category)}</small></div><button class="tiny" onclick="editProduct('${p.id}')">Edit</button><button class="tiny danger" onclick="deleteProduct('${p.id}')">Delete</button></div>`).join(''):'<div class="empty">No products added yet.</div>'}
-function changePassword(){let p=document.getElementById('newPass').value;if(p.length<4){alert('Password must be at least 4 characters.');return}localStorage.setItem(PASSKEY,p);document.getElementById('newPass').value='';alert('Password updated on this device.')}
-document.getElementById('floatWa').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hello FIGURE NOVA! I want to know about your products.')}`;document.getElementById('floatMs').href=MESSENGER;document.getElementById('year').textContent=new Date().getFullYear();renderProducts();
-window.addEventListener("DOMContentLoaded", function () {
-  if (location.hash === "#admin" && typeof openAdmin === "function") {
-    openAdmin();
+const WHATSAPP = '8801877049699';
+const MESSENGER = 'https://www.facebook.com/profile.php?id=61596341202718&from_xma_click=1';
+const STORAGE = 'figureNovaProductsV1';
+const ADMIN_PASS = '@1Ajmain1@';
+
+// Public products visible to everyone on every phone/device
+const DEFAULT_PRODUCTS = [];
+
+let products = loadProducts();
+let activeCategory = 'All';
+let isLoggedIn = false;
+
+function loadProducts() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE));
+    if (Array.isArray(saved) && saved.length > 0) return saved;
+  } catch (e) {}
+  return [...DEFAULT_PRODUCTS];
+}
+
+function saveAll() {
+  localStorage.setItem(STORAGE, JSON.stringify(products));
+}
+
+function showMsg(elId, text, isErr) {
+  const el = document.getElementById(elId);
+  el.textContent = text;
+  el.className = 'status-msg ' + (isErr ? 'err' : 'ok');
+  setTimeout(() => { el.className = 'status-msg'; }, 4000);
+}
+
+function escapeHTML(s = '') {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function money(n) {
+  return '৳' + Number(n || 0).toLocaleString('en-BD');
+}
+
+function orderLink(p, platform) {
+  const msg = `Hello FIGURE NOVA! I want to order: ${p.name} (${money(p.price)}). Please share details.`;
+  return platform === 'wa' ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}` : MESSENGER;
+}
+
+function renderFilters() {
+  const cats = ['All', ...new Set(products.map(p => p.category).filter(Boolean))];
+  if (!cats.includes(activeCategory)) activeCategory = 'All';
+  document.getElementById('filters').innerHTML = cats.map(c =>
+    `<button class="chip ${activeCategory === c ? 'active' : ''}" onclick="setCategory('${escapeHTML(c).replace(/'/g, "\\'")}')">${escapeHTML(c)}</button>`
+  ).join('');
+}
+
+function setCategory(c) {
+  activeCategory = c;
+  renderProducts();
+}
+
+function renderProducts() {
+  renderFilters();
+  const q = document.getElementById('search').value.toLowerCase().trim();
+  const shown = products.filter(p =>
+    (activeCategory === 'All' || p.category === activeCategory) &&
+    (`${p.name} ${p.category} ${p.desc || ''}`).toLowerCase().includes(q)
+  );
+  document.getElementById('count').textContent = `${shown.length} product${shown.length === 1 ? '' : 's'}`;
+  const grid = document.getElementById('productGrid');
+  if (!shown.length) {
+    grid.innerHTML = '<div class="empty">No products yet. Please check back soon!</div>';
+    return;
   }
+  grid.innerHTML = shown.map(p => `
+    <article class="product">
+      ${p.image
+        ? `<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.outerHTML='<div class=\\'placeholder\\'>✦</div>'">`
+        : '<div class="placeholder">✦</div>'}
+      <div class="pbody">
+        <div class="cat">${escapeHTML(p.category || 'Featured')}</div>
+        <h3>${escapeHTML(p.name)}</h3>
+        ${p.desc ? `<div class="muted">${escapeHTML(p.desc)}</div>` : ''}
+        <div class="price">${money(p.price)}</div>
+        <div class="orderrow">
+          <a class="btn btn-primary" target="_blank" rel="noopener" href="${orderLink(p, 'wa')}">WhatsApp</a>
+          <a class="btn btn-outline" target="_blank" rel="noopener" href="${MESSENGER}">Messenger</a>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function openAdmin() {
+  document.getElementById('adminModal').classList.add('show');
+  if (isLoggedIn) {
+    showDashboard();
+  } else {
+    document.getElementById('adminPass').focus();
+  }
+}
+
+function closeAdmin() {
+  document.getElementById('adminModal').classList.remove('show');
+}
+
+function login() {
+  const inputPass = document.getElementById('adminPass').value;
+  if (inputPass === ADMIN_PASS) {
+    isLoggedIn = true;
+    document.getElementById('adminPass').value = '';
+    showDashboard();
+  } else {
+    showMsg('loginStatus', 'Incorrect password. Please try again.', true);
+  }
+}
+
+function showDashboard() {
+  document.getElementById('loginView').classList.add('hidden');
+  document.getElementById('dashboard').classList.remove('hidden');
+  renderAdmin();
+}
+
+function logout() {
+  isLoggedIn = false;
+  document.getElementById('dashboard').classList.add('hidden');
+  document.getElementById('loginView').classList.remove('hidden');
+}
+
+function resetForm() {
+  ['editId', 'pName', 'pPrice', 'pCategory', 'pImage', 'pDesc'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('formTitle').textContent = 'Add a product';
+}
+
+function saveProduct() {
+  const name = document.getElementById('pName').value.trim();
+  const price = document.getElementById('pPrice').value;
+  const category = document.getElementById('pCategory').value.trim() || 'Featured';
+  const image = document.getElementById('pImage').value.trim();
+  const desc = document.getElementById('pDesc').value.trim();
+  const id = document.getElementById('editId').value;
+
+  if (!name || price === '' || Number(price) < 0) {
+    showMsg('dashStatus', 'Please enter product name and a valid price.', true);
+    return;
+  }
+  if (image && !/^https?:\/\//i.test(image)) {
+    showMsg('dashStatus', 'Image URL must start with http:// or https://', true);
+    return;
+  }
+
+  if (id) {
+    products = products.map(p => p.id === id ? { ...p, name, price: Number(price), category, image, desc } : p);
+  } else {
+    products.unshift({ id: String(Date.now()), name, price: Number(price), category, image, desc });
+  }
+
+  saveAll();
+  resetForm();
+  renderProducts();
+  renderAdmin();
+  showMsg('dashStatus', 'Product saved! Click "Copy Products Code" to publish to all devices.', false);
+}
+
+function editProduct(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('editId').value = p.id;
+  document.getElementById('pName').value = p.name;
+  document.getElementById('pPrice').value = p.price;
+  document.getElementById('pCategory').value = p.category;
+  document.getElementById('pImage').value = p.image || '';
+  document.getElementById('pDesc').value = p.desc || '';
+  document.getElementById('formTitle').textContent = 'Edit product';
+  document.querySelector('.dialog').scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function deleteProduct(id) {
+  products = products.filter(p => p.id !== id);
+  saveAll();
+  renderProducts();
+  renderAdmin();
+  showMsg('dashStatus', 'Product deleted.', false);
+}
+
+function copyProductsData() {
+  const codeText = `const DEFAULT_PRODUCTS = ${JSON.stringify(products, null, 2)};`;
+  const box = document.getElementById('exportBox');
+  box.value = codeText;
+  box.classList.remove('hidden');
+  box.select();
+  navigator.clipboard?.writeText(codeText);
+  showMsg('dashStatus', 'Copied! Now paste this over "const DEFAULT_PRODUCTS = [];" in GitHub.', false);
+}
+
+function renderAdmin() {
+  document.getElementById('adminCount').textContent = `${products.length} total`;
+  document.getElementById('adminList').innerHTML = products.length ? products.map(p => `
+    <div class="adminitem">
+      ${p.image
+        ? `<img src="${escapeHTML(p.image)}" alt="">`
+        : '<div class="placeholder" style="width:48px;min-width:48px;aspect-ratio:1;font-size:20px;border-radius:8px">✦</div>'}
+      <div class="grow">
+        <b>${escapeHTML(p.name)}</b>
+        <small>${money(p.price)} · ${escapeHTML(p.category)}</small>
+      </div>
+      <button class="tiny" onclick="editProduct('${p.id}')">Edit</button>
+      <button class="tiny danger" onclick="deleteProduct('${p.id}')">Delete</button>
+    </div>
+  `).join('') : '<div class="empty">No products added yet.</div>';
+}
+
+document.getElementById('floatWa').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hello FIGURE NOVA! I want to know about your products.')}`;
+document.getElementById('floatMs').href = MESSENGER;
+document.getElementById('year').textContent = new Date().getFullYear();
+renderProducts();
+
+window.addEventListener("DOMContentLoaded", function () {
+  if (location.hash === "#admin") openAdmin();
 });
 window.addEventListener("hashchange", function () {
-  if (location.hash === "#admin" && typeof openAdmin === "function") {
-    openAdmin();
-  }
+  if (location.hash === "#admin") openAdmin();
 });
-</script></body></html>
+</script>
+</body>
+</html>
