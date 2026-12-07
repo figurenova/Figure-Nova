@@ -308,6 +308,32 @@ a{color:inherit;text-decoration:none}
   background:#dcfce7;
   color:#15803d;
 }
+.card-stock-row{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-top:2px;
+}
+.card-stock-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:3px 9px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:700;
+  line-height:1.25;
+}
+.card-stock-badge.in{
+  background:#dcfce7;
+  color:#15803d;
+  border:1px solid #bbf7d0;
+}
+.card-stock-badge.out{
+  background:#fee2e2;
+  color:#b91c1c;
+  border:1px solid #fecaca;
+}
 
 .float-actions{
   position:absolute;top:10px;right:10px;
@@ -1063,6 +1089,9 @@ function renderProducts() {
             <span class="price-now">${money(activePrice)}</span>
             ${hasDiscount ? `<span class="price-old">${money(regularPrice)}</span>` : ''}
           </div>
+          <div class="card-stock-row">
+            <span class="card-stock-badge ${isSelectedOut ? 'out' : 'in'}">${isSelectedOut ? 'স্টক আউট' : 'In Stock'}</span>
+          </div>
           <div class="order-btns">
             ${isSelectedOut
               ? `<span class="btn-stock-out">${activeVariant && activeVariant.stockOut && !isWholeOut ? `${escapeHTML(activeVariant.name)} — স্টক আউট` : 'স্টক আউট (Stock Out)'}</span>`
@@ -1165,8 +1194,14 @@ function saveProduct() {
   const salePrice = salePriceRaw !== '' && Number(salePriceRaw) > 0 ? Number(salePriceRaw) : null;
   const category = document.getElementById('pCategory').value.trim() || 'Homemade';
   const variants = parseVariantsInput(document.getElementById('pVariants').value);
-  const rawImages = document.getElementById('pImage').value.trim();
-  const images = rawImages ? rawImages.split(/[\n,]+/).map(s => s.trim()).filter(Boolean) : [];
+  // Remove invisible zero-width/BOM characters and extra whitespace from each line/item
+  const rawImages = document.getElementById('pImage').value.replace(/[\u200B-\u200D\uFEFF\r]/g, '').trim();
+  const images = rawImages
+    ? rawImages
+        .split(/[\n,]+/)
+        .map(s => s.replace(/^[\s"'`]+|[\s"'`]+$/g, '').trim())
+        .filter(Boolean)
+    : [];
   const image = images[0] || '';
   const desc = document.getElementById('pDesc').value.trim();
   const stockOut = Boolean(document.getElementById('pStockOut').checked);
@@ -1182,8 +1217,9 @@ function saveProduct() {
     document.getElementById('pPrice').focus();
     return;
   }
-  if (images.some(url => !/^https?:\/\//i.test(url))) {
-    showMsg('dashStatus', 'ক্লিক লেগেছে — সব ছবির লিংক http:// অথবা https:// দিয়ে শুরু হতে হবে।', true);
+  const invalidIndex = images.findIndex(url => !/^https?:\/\//i.test(url));
+  if (invalidIndex !== -1) {
+    showMsg('dashStatus', `ক্লিক লেগেছে — ${invalidIndex + 1} নম্বর ছবির লিংকটি ঠিক নেই (${images[invalidIndex]}). সব লিংক http:// বা https:// দিয়ে শুরু হতে হবে।`, true);
     document.getElementById('pImage').focus();
     return;
   }
@@ -1275,11 +1311,11 @@ function renderAdmin() {
         : '<div class="prod-ph" style="width:46px;height:46px;border-radius:9px;font-size:18px">✦</div>'}
       <div class="grow">
         <b>${escapeHTML(p.name)}</b>
-        <span class="stock-badge-mini ${isOut ? 'out' : 'in'}">${isOut ? 'স্টক আউট' : 'ইন স্টক'}</span>
+        <span class="stock-badge-mini ${isOut ? 'out' : 'in'}">${isOut ? 'স্টক আউট' : 'In Stock'}</span>
         <small>Price: ${money(Number(p.price || 0))} · Sale: ${money(activePrice)}${hasDiscount ? ` · Regular: <s>${money(regularPrice)}</s>` : ''} · ${escapeHTML(p.category)} · ${imgs.length}টি ছবি</small>
         ${variants.length ? `
           <div class="var-admin-list">
-            ${variants.map((v, i) => `<button type="button" class="var-pill-btn ${v.stockOut ? 'out' : ''}" onclick="toggleVariantStockOut('${escapeJsArg(p.id)}', ${i})" title="ক্লিক করে স্টক পরিবর্তন করুন">${escapeHTML(v.name)}: ${v.stockOut ? 'স্টক আউট' : 'ইন স্টক'}</button>`).join('')}
+            ${variants.map((v, i) => `<button type="button" class="var-pill-btn ${v.stockOut ? 'out' : ''}" onclick="toggleVariantStockOut('${escapeJsArg(p.id)}', ${i})" title="ক্লিক করে স্টক পরিবর্তন করুন">${escapeHTML(v.name)}: ${v.stockOut ? 'স্টক আউট' : 'In Stock'}</button>`).join('')}
           </div>
         ` : ''}
       </div>
