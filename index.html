@@ -105,4 +105,410 @@ a{color:inherit;text-decoration:none}
 .hand-brand{
   display:inline-block;
   font-family:'Caveat',cursive;
-  
+  font-size:clamp(34px,7.5vw,58px);
+  font-weight:700;
+  color:#111827;
+  position:relative;
+  padding:0 6px;
+}
+.hand-brand::after{
+  content:"";
+  position:absolute;left:2px;right:2px;bottom:-3px;height:5px;
+  border-radius:999px;
+  background:linear-gradient(90deg,#2563eb,#60a5fa);
+  transform:rotate(-1.5deg);
+}
+.hero-sub{
+  margin:14px auto 24px;
+  max-width:540px;
+  color:var(--muted);
+  font-size:16px;
+  line-height:1.6;
+}
+.cta-row{
+  display:flex;align-items:center;justify-content:center;
+  gap:12px;flex-wrap:wrap;
+}
+.btn-pill{
+  border-radius:999px;
+  padding:13px 24px;
+  font-weight:700;font-size:15px;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:.18s ease;
+}
+.btn-shop{
+  background:linear-gradient(180deg,#2563eb,#1749c7);
+  color:#fff;border:0;
+  box-shadow:0 10px 22px rgba(29,99,237,.28);
+}
+.btn-shop:hover{transform:translateY(-1px);box-shadow:0 13px 26px rgba(29,99,237,.34)}
+.btn-new{
+  background:#fff;color:#0f172a;
+  border:1px solid var(--line);
+  box-shadow:0 4px 14px rgba(15,23,42,.04);
+}
+.btn-new:hover{border-color:#cbd5e1;background:#f8fafc}
+
+/* Container & Section Headers */
+.container{max-width:1160px;margin:auto;padding:22px 18px 64px}
+.sec-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin:22px 0 14px;
+}
+.sec-title{
+  margin:0;font-size:clamp(21px,4vw,27px);font-weight:700;
+  display:flex;align-items:center;gap:7px;
+}
+.sec-title span.accent-word{color:#64748b;font-weight:600}
+.see-all{
+  font-size:14px;font-weight:600;color:var(--blue);
+  display:inline-flex;align-items:center;gap:4px;
+  background:none;border:0;padding:4px 6px;
+}
+.see-all:hover{text-decoration:underline}
+
+/* Category Cards Strip */
+.cat-strip{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+.cat-card{
+  background:#fff;border:1px solid var(--line);
+  border-radius:18px;padding:10px;
+  text-align:center;transition:.18s ease;
+  box-shadow:var(--shadow);
+}
+.cat-card:hover,.cat-card.active{
+  border-color:var(--blue);
+  transform:translateY(-2px);
+}
+.cat-thumb{
+  aspect-ratio:1/1;border-radius:14px;
+  background:linear-gradient(155deg,#e9f0ff,#dce7ff);
+  position:relative;overflow:hidden;
+  display:grid;place-items:center;font-size:32px;
+}
+.cat-thumb img{width:100%;height:100%;object-fit:cover}
+.cat-badge{
+  position:absolute;top:8px;left:8px;
+  background:#1d63ed;color:#fff;
+  font-size:11px;font-weight:700;
+  padding:3px 9px;border-radius:999px;
+}
+.cat-name{
+  margin-top:9px;
+  font-family:'Caveat','Hind Siliguri',sans-serif;
+  font-size:19px;font-weight:700;color:#1e293b;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+/* Products Grid */
+.prod-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+}
+.prod-card{
+  background:#fff;border:1px solid var(--line);
+  border-radius:20px;overflow:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:var(--shadow);transition:.18s ease;
+}
+.prod-card:hover{transform:translateY(-2px);border-color:#cbd5e1}
+.prod-img-wrap{
+  position:relative;aspect-ratio:1/1;
+  background:linear-gradient(160deg,#f1f5f9,#e2e8f0);
+  overflow:hidden;
+}
+.prod-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.prod-ph{
+  width:100%;height:100%;display:grid;place-items:center;
+  font-size:40px;color:#475569;
+}
+.tag-pill{
+  position:absolute;top:12px;left:12px;
+  background:#1d63ed;color:#fff;
+  font-size:12px;font-weight:700;
+  padding:4px 10px;border-radius:999px;
+}
+.tag-pill.stock-out{
+  background:#dc2626;
+  color:#fff;
+}
+.prod-card.out-of-stock .prod-img-wrap img,
+.prod-card.out-of-stock .prod-img-wrap .prod-ph{
+  opacity:.58;
+  filter:grayscale(35%);
+}
+
+/* Design / Variant Selector Chips on Card */
+.variant-box{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin:2px 0;
+}
+.var-chip{
+  border:1px solid #cbd5e1;
+  background:#f8fafc;
+  color:#1e293b;
+  border-radius:999px;
+  padding:3px 9px;
+  font-size:11.5px;
+  font-weight:600;
+  line-height:1.3;
+  transition:.15s ease;
+}
+.var-chip.selected{
+  border-color:var(--blue);
+  background:#eff6ff;
+  color:var(--blue);
+  font-weight:700;
+}
+.var-chip.out{
+  border-color:#fecaca;
+  background:#fef2f2;
+  color:#b91c1c;
+  text-decoration:line-through;
+}
+.var-chip.out.selected{
+  border-color:#dc2626;
+  background:#fee2e2;
+  color:#991b1b;
+}
+
+.btn-stock-out{
+  grid-column:1/-1;
+  border-radius:11px;
+  padding:9px 10px;
+  font-size:13px;
+  font-weight:700;
+  background:#fef2f2;
+  color:#dc2626;
+  border:1px solid #fecaca;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:not-allowed;
+}
+.stock-badge-mini{
+  display:inline-block;
+  font-size:11px;
+  font-weight:700;
+  padding:2px 8px;
+  border-radius:999px;
+  margin-left:6px;
+}
+.stock-badge-mini.out{
+  background:#fee2e2;
+  color:#b91c1c;
+}
+.stock-badge-mini.in{
+  background:#dcfce7;
+  color:#15803d;
+}
+.float-actions{
+  position:absolute;top:10px;right:10px;
+  display:flex;flex-direction:row;gap:6px;z-index:3;
+}
+.circle-act{
+  width:32px;height:32px;border-radius:50%;
+  background:#fff;border:1px solid #e2e8f0;
+  color:#334155;display:grid;place-items:center;
+  font-size:14px;box-shadow:0 4px 10px rgba(15,23,42,.08);
+}
+.circle-act.liked{color:#e11d48;border-color:#fecdd3;background:#fff1f2}
+.slide-btn{
+  position:absolute;top:54%;transform:translateY(-50%);
+  width:28px;height:28px;border-radius:50%;
+  background:rgba(255,255,255,.92);border:1px solid #e2e8f0;
+  color:#0f172a;font-weight:800;font-size:15px;
+  display:grid;place-items:center;
+  box-shadow:0 3px 8px rgba(15,23,42,.15);z-index:2;
+}
+.slide-prev{left:8px}
+.slide-next{right:8px}
+.slide-count{
+  position:absolute;bottom:8px;right:8px;
+  background:rgba(15,23,42,.72);color:#fff;
+  font-size:11px;font-weight:700;
+  padding:2px 8px;border-radius:999px;z-index:2;
+}
+.slide-dots{
+  position:absolute;bottom:9px;left:50%;transform:translateX(-50%);
+  display:flex;gap:4px;z-index:2;
+}
+.slide-dots span{
+  width:6px;height:6px;border-radius:50%;
+  background:rgba(255,255,255,.65);
+}
+.slide-dots span.active{background:#1d63ed;width:13px;border-radius:99px}
+.prod-body{
+  padding:12px;display:flex;flex-direction:column;gap:6px;flex:1;min-width:0;
+}
+.prod-title{
+  margin:0;
+  font-family:'Caveat','Hind Siliguri',sans-serif;
+  font-size:20px;line-height:1.25;font-weight:700;color:#0f172a;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.prod-desc{
+  font-size:13px;color:var(--muted);line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.price-row{
+  display:flex;align-items:baseline;gap:8px;margin-top:auto;
+}
+.price-now{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-weight:800;font-size:19px;color:#0f172a;
+}
+.price-old{
+  font-size:13px;color:#94a3b8;text-decoration:line-through;
+}
+.order-btns{
+  display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:4px;
+}
+.btn-wa,.btn-ms{
+  border-radius:11px;padding:9px 8px;
+  font-size:13px;font-weight:700;width:100%;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+}
+.btn-wa{background:#16a34a;color:#fff;border:0}
+.btn-ms{background:#eff6ff;color:#1d63ed;border:1px solid #bfdbfe}
+
+.empty-box{
+  grid-column:1/-1;background:#fff;border:1px dashed #cbd5e1;
+  border-radius:18px;padding:42px 18px;text-align:center;color:var(--muted);
+}
+
+/* Footer */
+.footer{
+  background:#fff;border-top:1px solid var(--line);
+  padding:28px 18px;text-align:center;color:var(--muted);font-size:14px;
+}
+.footer b{color:var(--text)}
+.admin-link-btn{
+  margin-top:10px;background:#f1f5f9;color:#334155;
+  border:1px solid var(--line);border-radius:10px;
+  padding:7px 14px;font-size:13px;font-weight:600;
+}
+
+/* Floating Help Buttons */
+.float-help{
+  position:fixed;right:16px;bottom:16px;z-index:18;
+  display:flex;flex-direction:column;gap:9px;
+}
+.help-btn{
+  width:46px;height:46px;border-radius:50%;
+  color:#fff;display:grid;place-items:center;font-size:19px;
+  box-shadow:0 8px 20px rgba(15,23,42,.18);
+}
+.help-wa{background:#16a34a}
+.help-ms{background:#1d63ed}
+
+/* Admin Modal */
+.modal{
+  position:fixed;inset:0;background:rgba(15,23,42,.55);
+  z-index:30;display:none;align-items:center;justify-content:center;padding:15px;
+}
+.modal.show{display:flex}
+.dialog{
+  width:min(650px,100%);max-height:90vh;overflow:auto;
+  background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;
+  box-shadow:0 24px 60px rgba(15,23,42,.22);
+}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dialog h2{margin:0;font-size:22px}
+.close-btn{
+  background:#f1f5f9;border:1px solid var(--line);color:#0f172a;
+  border-radius:10px;padding:6px 11px;font-weight:700;
+}
+.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.field label{font-size:14px;font-weight:600;color:#334155}
+.field input,.field textarea{
+  background:#f8fafc;color:#0f172a;border:1px solid #cbd5e1;
+  border-radius:12px;padding:11px 13px;width:100%;outline:none;
+}
+.field input:focus,.field textarea:focus{border-color:var(--blue);background:#fff}
+.field textarea{min-height:76px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-primary-sm{
+  background:var(--blue);color:#fff;border:0;border-radius:12px;
+  padding:10px 16px;font-weight:700;
+}
+.btn-sec-sm{
+  background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;
+  border-radius:12px;padding:10px 14px;font-weight:600;
+}
+.note-box{
+  background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;
+  border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.5;margin-top:12px;
+}
+.status-msg{padding:10px 12px;border-radius:11px;font-size:13px;margin:10px 0;display:none}
+.status-msg.ok{display:block;background:#dcfce7;border:1px solid #86efac;color:#166534}
+.status-msg.err{display:block;background:#fee2e2;border:1px solid #fca5a5;color:#991b1b}
+.admin-list{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.adminitem{
+  display:flex;align-items:center;gap:10px;padding:9px 11px;
+  background:#f8fafc;border:1px solid var(--line);border-radius:13px;
+}
+.adminitem img{width:46px;height:46px;object-fit:cover;border-radius:9px}
+.adminitem .grow{flex:1;min-width:0}
+.adminitem small{display:block;color:var(--muted)}
+.var-admin-list{
+  display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;
+}
+.var-pill-btn{
+  border:1px solid #cbd5e1;background:#fff;color:#0f172a;
+  border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:600;
+}
+.var-pill-btn.out{
+  border-color:#fca5a5;background:#fef2f2;color:#b91c1c;
+}
+.tiny{padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:600}
+.tiny-del{color:#dc2626;border-color:#fecaca;background:#fef2f2}
+.hidden{display:none!important}
+
+@media(max-width:900px){
+  .prod-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .prod-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cat-strip{gap:8px}
+  .cat-card{padding:8px;border-radius:15px}
+  .cat-name{font-size:16px}
+  .prod-body{padding:10px}
+  .prod-title{font-size:17px}
+  .price-now{font-size:17px}
+  .order-btns{grid-template-columns:1fr;gap:6px}
+  .btn-wa,.btn-ms{padding:8px 10px;font-size:12.5px}
+  .form-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <nav class="nav">
+    <a class="brand-box" href="#home">
+      <div class="logo-badge" id="brandLogo">FN<span>*</span></div>
+      <span class="brand-title">FIGURE NOVA</span>
+    </a>
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="toggleSearch()" aria-label="Search" title="খুঁজুন">🔍</button>
+      <button class="icon-btn" onclick="openAdmin()" aria-label="Admin" title="অ্যাডমিন">👤</button>
+      <a class="icon-btn" href="#featured" aria-label="Shop" title="পণ্যসমূহ">🛍️</a>
+    </div>
+  </nav>
+  <div class="search-drawer" id="searchDrawer">
+    <input id="search" class="search-input" placeholder="আপনার পছন্দের পণ্য খুঁজুন..." oninput="renderAll()">
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <h1>
+      আপনার পছন্দের পণ্য<br>
+      খুঁজে নিন <span class="hand-brand">Figure Nova</span>-তে
