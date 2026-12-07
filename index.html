@@ -437,17 +437,27 @@ a{color:inherit;text-decoration:none}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btn-primary-sm{
   background:var(--blue);color:#fff;border:0;border-radius:12px;
-  padding:10px 16px;font-weight:700;
+  padding:11px 18px;font-weight:700;
+  transition:transform .12s ease, background .15s ease, box-shadow .15s ease;
+  box-shadow:0 6px 16px rgba(29,99,237,.22);
+}
+.btn-primary-sm:hover{background:var(--blue-dark)}
+.btn-primary-sm:active,
+.btn-primary-sm.clicked{
+  transform:scale(.95);
+  background:#0f3a96;
+  box-shadow:0 2px 6px rgba(15,23,42,.25);
 }
 .btn-sec-sm{
   background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;
   border-radius:12px;padding:10px 14px;font-weight:600;
 }
+.btn-sec-sm:active{transform:scale(.96);background:#e2e8f0}
 .note-box{
   background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;
   border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.5;margin-top:12px;
 }
-.status-msg{padding:10px 12px;border-radius:11px;font-size:13px;margin:10px 0;display:none}
+.status-msg{padding:10px 12px;border-radius:11px;font-size:13px;margin:10px 0;display:none;font-weight:700}
 .status-msg.ok{display:block;background:#dcfce7;border:1px solid #86efac;color:#166534}
 .status-msg.err{display:block;background:#fee2e2;border:1px solid #fca5a5;color:#991b1b}
 .admin-list{display:flex;flex-direction:column;gap:9px;margin-top:14px}
@@ -498,8 +508,8 @@ a{color:inherit;text-decoration:none}
       <span class="brand-title">FIGURE NOVA</span>
     </a>
     <div class="nav-actions">
-      <button class="icon-btn" onclick="toggleSearch()" aria-label="Search" title="খুঁজুন">🔍</button>
-      <button class="icon-btn" onclick="openAdmin()" aria-label="Admin" title="অ্যাডমিন">👤</button>
+      <button type="button" class="icon-btn" onclick="toggleSearch()" aria-label="Search" title="খুঁজুন">🔍</button>
+      <button type="button" class="icon-btn" onclick="openAdmin()" aria-label="Admin" title="অ্যাডমিন">👤</button>
       <a class="icon-btn" href="#featured" aria-label="Shop" title="পণ্যসমূহ">🛍️</a>
     </div>
   </nav>
@@ -527,7 +537,7 @@ a{color:inherit;text-decoration:none}
 <main class="container">
   <div class="sec-head">
     <h2 class="sec-title">ক্যাটাগরি <span class="accent-word">দেখুন</span></h2>
-    <button class="see-all" onclick="setCategory('All')">সব পণ্য →</button>
+    <button type="button" class="see-all" onclick="setCategory('All')">সব পণ্য →</button>
   </div>
   <div class="cat-strip" id="categoryStrip"></div>
 
@@ -542,7 +552,7 @@ a{color:inherit;text-decoration:none}
   <b>FIGURE NOVA</b>
   <p>Gadgets · Figures · Unique Items</p>
   <p>WhatsApp অথবা Facebook Messenger-এ সরাসরি অর্ডার করুন।</p>
-  <button class="admin-link-btn" onclick="openAdmin()">Admin Login</button>
+  <button type="button" class="admin-link-btn" onclick="openAdmin()">Admin Login</button>
   <p>© <span id="year"></span> FIGURE NOVA</p>
 </footer>
 
@@ -552,10 +562,10 @@ a{color:inherit;text-decoration:none}
 </div>
 
 <div class="modal" id="adminModal" onclick="if(event.target===this)closeAdmin()">
-  <div class="dialog">
+  <div class="dialog" onclick="event.stopPropagation()">
     <div class="dialog-head">
       <h2>FIGURE NOVA · Admin</h2>
-      <button class="close-btn" onclick="closeAdmin()">✕</button>
+      <button type="button" class="close-btn" onclick="closeAdmin()">✕</button>
     </div>
 
     <div id="loginView">
@@ -565,7 +575,7 @@ a{color:inherit;text-decoration:none}
         <label>Admin password</label>
         <input type="password" id="adminPass" placeholder="পাসওয়ার্ড লিখুন" onkeydown="if(event.key==='Enter')login()">
       </div>
-      <button class="btn-primary-sm" onclick="login()">Login</button>
+      <button type="button" class="btn-primary-sm" onclick="login()">Login</button>
     </div>
 
     <div id="dashboard" class="hidden">
@@ -584,32 +594,33 @@ a{color:inherit;text-decoration:none}
 
       <div class="sec-head" style="margin-top:16px">
         <h3 id="formTitle" style="margin:0;font-size:19px">নতুন পণ্য যোগ করুন</h3>
-        <button class="tiny" onclick="logout()">Log out</button>
+        <button type="button" class="tiny" onclick="logout()">Log out</button>
       </div>
 
       <input type="hidden" id="editId">
       <div class="form-grid">
         <div class="field">
           <label>Product name *</label>
-          <input id="pName" placeholder="যেমন: Custom Lockets Collection">
+          <input id="pName" placeholder="যেমন: Fushiguro Megumi Anime Figure">
         </div>
         <div class="field">
           <label>Current Price / বর্তমান দাম (৳) *</label>
-          <input id="pPrice" type="number" min="0" placeholder="যেমন: 250">
+          <input id="pPrice" type="number" min="0" placeholder="যেমন: 436">
         </div>
       </div>
 
       <div class="form-grid">
         <div class="field">
           <label>Old Price / আগের দাম (৳) (ঐচ্ছিক)</label>
-          <input id="pOldPrice" type="number" min="0" placeholder="যেমন: 300">
+          <input id="pOldPrice" type="number" min="0" placeholder="যেমন: 520">
         </div>
         <div class="field">
           <label>Category</label>
-          <input id="pCategory" list="catList" placeholder="যেমন: Lockets & Jewelry">
+          <input id="pCategory" list="catList" placeholder="যেমন: Anime Figure & Toys">
           <datalist id="catList">
-            <option>Lockets &amp; Jewelry</option>
+            <option>Anime Figure &amp; Toys</option>
             <option>Anime &amp; Cosplay</option>
+            <option>Lockets &amp; Jewelry</option>
             <option>Homemade</option>
             <option>Room Decor</option>
             <option>Action Figure</option>
@@ -621,7 +632,7 @@ a{color:inherit;text-decoration:none}
 
       <div class="field">
         <label>ডিজাইন / ভ্যারিয়েন্ট সমূহ (কমা বা নতুন লাইন দিয়ে লিখুন — শেষে <code>*</code> দিলে ওটা Stock Out থাকবে)</label>
-        <textarea id="pVariants" placeholder="যেমন: হার্ট লকেট, মুন লকেট, স্টার লকেট*&#10;অথবা প্রতি লাইনে একটি করে ডিজাইনের নাম দিন" style="min-height:62px"></textarea>
+        <textarea id="pVariants" placeholder="যেমন: Megumi 12cm Box, Gojo Q-Version*&#10;অথবা প্রতি লাইনে একটি করে ডিজাইনের নাম দিন" style="min-height:62px"></textarea>
       </div>
 
       <div class="field">
@@ -641,10 +652,12 @@ a{color:inherit;text-decoration:none}
         </label>
       </div>
 
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn-primary-sm" onclick="saveProduct()">Save product</button>
-        <button class="btn-sec-sm" onclick="resetForm()">Clear</button>
-        <button class="btn-sec-sm" onclick="copyProductsData()">Copy Products Code</button>
+      <div id="dashStatusBottom" class="status-msg"></div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+        <button type="button" id="saveProdBtn" class="btn-primary-sm" onclick="saveProduct()">Save product</button>
+        <button type="button" class="btn-sec-sm" onclick="resetForm()">Clear</button>
+        <button type="button" class="btn-sec-sm" onclick="copyProductsData()">Copy Products Code</button>
       </div>
 
       <textarea id="exportBox" class="hidden" readonly style="width:100%;height:92px;margin-top:10px;background:#0f172a;color:#86efac;border-radius:12px;padding:10px;font-size:12px"></textarea>
@@ -661,13 +674,32 @@ a{color:inherit;text-decoration:none}
 <script>
 const WHATSAPP = '8801877049699';
 const MESSENGER = 'https://www.facebook.com/profile.php?id=61596341202718&from_xma_click=1';
-const STORAGE = 'figureNovaProductsV4';
-const LOGO_STORAGE = 'figureNovaLogoV4';
-const LIKES_KEY = 'figureNovaLikesV4';
+const STORAGE = 'figureNovaProductsV5';
+const LOGO_STORAGE = 'figureNovaLogoV5';
+const LIKES_KEY = 'figureNovaLikesV5';
 const ADMIN_PASS = '@1Ajmain1@';
 const DEFAULT_LOGO = 'https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/2646';
 
 const DEFAULT_PRODUCTS = [
+  {
+    "id": "1796613490188",
+    "name": "Fushiguro Megumi Anime Figure (12cm PVC with Color Box)",
+    "price": 436,
+    "oldPrice": 520,
+    "category": "Anime Figure & Toys",
+    "image": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3038",
+    "images": [
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3038",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3039",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3041",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3040"
+    ],
+    "variants": [
+      { "name": "Megumi 12cm Box", "stockOut": false }
+    ],
+    "stockOut": false,
+    "desc": "Fushiguro Megumi anime figure made of durable PVC material, approx. 12 cm tall and comes in a color box (no assembly needed). Ideal for desk display, room decor, and anime collectors. Delivery charge must be paid in advance to confirm order."
+  },
   {
     "id": "1796613490177",
     "name": "Naruto Obito Tobi Orange Single-Hole Mask Tobi Madara Cosplay Costume Props Accessories Face Mask",
@@ -989,8 +1021,8 @@ function renderProducts() {
             <div class="slide-dots">${Array.from({ length: dotCount }).map((_, i) => `<span class="${(curIdx % dotCount) === i ? 'active' : ''}"></span>`).join('')}</div>
           ` : ''}
           <div class="float-actions">
-            <button class="circle-act ${isLiked ? 'liked' : ''}" onclick="toggleLike('${escapeJsArg(p.id)}')" aria-label="Like">♥</button>
-            <button class="circle-act" onclick="shareProduct('${escapeJsArg(p.id)}')" aria-label="Share">⤴</button>
+            <button type="button" class="circle-act ${isLiked ? 'liked' : ''}" onclick="toggleLike('${escapeJsArg(p.id)}')" aria-label="Like">♥</button>
+            <button type="button" class="circle-act" onclick="shareProduct('${escapeJsArg(p.id)}')" aria-label="Share">⤴</button>
           </div>
         </div>
         <div class="prod-body">
@@ -1030,11 +1062,34 @@ function renderAll() {
 }
 
 function showMsg(elId, text, isErr) {
-  const el = document.getElementById(elId);
-  if (!el) return;
-  el.textContent = text;
-  el.className = 'status-msg ' + (isErr ? 'err' : 'ok');
-  setTimeout(() => { el.className = 'status-msg'; }, 4000);
+  const targets = elId === 'dashStatus'
+    ? [document.getElementById('dashStatus'), document.getElementById('dashStatusBottom')]
+    : [document.getElementById(elId)];
+
+  targets.forEach(el => {
+    if (!el) return;
+    el.textContent = text;
+    el.className = 'status-msg ' + (isErr ? 'err' : 'ok');
+    clearTimeout(el._msgTimer);
+    el._msgTimer = setTimeout(() => {
+      el.className = 'status-msg';
+      el.textContent = '';
+    }, 6000);
+  });
+}
+
+function pulseSaveButton(label = '✓ ক্লিক লেগেছে!') {
+  const btn = document.getElementById('saveProdBtn');
+  if (!btn) return;
+  const orig = btn.dataset.origLabel || btn.textContent;
+  btn.dataset.origLabel = orig;
+  btn.classList.add('clicked');
+  btn.textContent = label;
+  clearTimeout(btn._pulseTimer);
+  btn._pulseTimer = setTimeout(() => {
+    btn.classList.remove('clicked');
+    btn.textContent = orig;
+  }, 900);
 }
 
 function openAdmin() {
@@ -1077,9 +1132,11 @@ function resetForm() {
 }
 
 function saveProduct() {
+  pulseSaveButton('✓ ক্লিক লেগেছে!');
+
   const name = document.getElementById('pName').value.trim();
-  const price = document.getElementById('pPrice').value;
-  const oldPriceRaw = document.getElementById('pOldPrice').value;
+  const price = document.getElementById('pPrice').value.trim();
+  const oldPriceRaw = document.getElementById('pOldPrice').value.trim();
   const oldPrice = oldPriceRaw !== '' && Number(oldPriceRaw) > 0 ? Number(oldPriceRaw) : null;
   const category = document.getElementById('pCategory').value.trim() || 'Homemade';
   const variants = parseVariantsInput(document.getElementById('pVariants').value);
@@ -1090,12 +1147,19 @@ function saveProduct() {
   const stockOut = Boolean(document.getElementById('pStockOut').checked);
   const id = document.getElementById('editId').value;
 
-  if (!name || price === '' || Number(price) < 0) {
-    showMsg('dashStatus', 'পণ্যের নাম এবং সঠিক দাম লিখুন।', true);
+  if (!name) {
+    showMsg('dashStatus', 'ক্লিক লেগেছে — কিন্তু পণ্যের নাম (Product name) খালি আছে! নাম লিখে আবার Save product চাপুন।', true);
+    document.getElementById('pName').focus();
+    return;
+  }
+  if (price === '' || Number.isNaN(Number(price)) || Number(price) < 0) {
+    showMsg('dashStatus', 'ক্লিক লেগেছে — কিন্তু বর্তমান দাম (Current Price) সঠিকভাবে লিখুন।', true);
+    document.getElementById('pPrice').focus();
     return;
   }
   if (images.some(url => !/^https?:\/\//i.test(url))) {
-    showMsg('dashStatus', 'সবগুলো ছবির লিংক http:// অথবা https:// দিয়ে শুরু হতে হবে।', true);
+    showMsg('dashStatus', 'ক্লিক লেগেছে — সব ছবির লিংক http:// অথবা https:// দিয়ে শুরু হতে হবে।', true);
+    document.getElementById('pImage').focus();
     return;
   }
 
@@ -1109,7 +1173,7 @@ function saveProduct() {
   resetForm();
   renderAll();
   renderAdmin();
-  showMsg('dashStatus', 'পণ্য সেভ হয়েছে! সবার ফোনে দেখাতে "Copy Products Code" চাপুন।', false);
+  showMsg('dashStatus', '✓ সফলভাবে সেভ হয়েছে! সবার ফোনে দেখাতে "Copy Products Code" চাপুন।', false);
 }
 
 function editProduct(id) {
@@ -1191,9 +1255,9 @@ function renderAdmin() {
           </div>
         ` : ''}
       </div>
-      <button class="tiny" onclick="toggleStockOut('${escapeJsArg(p.id)}')">${isOut ? 'In Stock' : 'Stock Out'}</button>
-      <button class="tiny" onclick="editProduct('${escapeJsArg(p.id)}')">Edit</button>
-      <button class="tiny tiny-del" onclick="deleteProduct('${escapeJsArg(p.id)}')">Delete</button>
+      <button type="button" class="tiny" onclick="toggleStockOut('${escapeJsArg(p.id)}')">${isOut ? 'In Stock' : 'Stock Out'}</button>
+      <button type="button" class="tiny" onclick="editProduct('${escapeJsArg(p.id)}')">Edit</button>
+      <button type="button" class="tiny tiny-del" onclick="deleteProduct('${escapeJsArg(p.id)}')">Delete</button>
     </div>
   `;
   }).join('') : '<div class="empty-box">এখনো কোনো পণ্য যোগ করা হয়নি।</div>';
