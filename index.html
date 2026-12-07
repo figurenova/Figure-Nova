@@ -782,7 +782,7 @@ a{color:inherit;text-decoration:none}
 <script>
 const WHATSAPP = '8801877049699';
 const MESSENGER = 'https://www.facebook.com/profile.php?id=61596341202718&from_xma_click=1';
-const STORAGE = 'figureNovaProductsV18';
+const STORAGE = 'figureNovaProductsV19';
 const LOGO_STORAGE = 'figureNovaLogoV15';
 const LIKES_KEY = 'figureNovaLikesV15';
 const ADMIN_PASS = '@1Ajmain1@';
@@ -1578,6 +1578,7 @@ function deleteProduct(id) {
 function resetDefaultProducts() {
   try {
     localStorage.removeItem(STORAGE);
+    localStorage.removeItem('figureNovaProductsV18');
     localStorage.removeItem('figureNovaProductsV17');
     localStorage.removeItem('figureNovaProductsV15');
     localStorage.removeItem('figureNovaProductsV14');
@@ -1644,4 +1645,4 @@ document.getElementById('floatMs').href = MESSENGER;
 renderAll();
 </script>
 </body>
-</html
+</html>
