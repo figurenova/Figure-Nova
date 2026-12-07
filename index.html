@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f8faff;
+  --bg:#f6f8fc;
   --surface:#ffffff;
   --soft:#eef3ff;
   --text:#0f172a;
@@ -20,7 +20,8 @@
   --blue:#1d63ed;
   --blue-dark:#1449b8;
   --green:#16a34a;
-  --shadow:0 10px 28px rgba(15,23,42,.06);
+  --shadow:0 8px 24px rgba(15,23,42,.05);
+  --shadow-hover:0 16px 34px rgba(29,99,237,.11);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -35,26 +36,38 @@ button,input,select,textarea{font:inherit}
 button,a{cursor:pointer}
 a{color:inherit;text-decoration:none}
 
+/* Top Announcement Bar */
+.promo-bar{
+  background:linear-gradient(90deg,#0f172a,#1e3a8a,#0f172a);
+  color:#f8fafc;
+  text-align:center;
+  font-size:12.5px;
+  font-weight:600;
+  padding:7px 14px;
+  letter-spacing:.2px;
+}
+.promo-bar span{color:#93c5fd}
+
 /* Top Navbar */
 .topbar{
   position:sticky;top:0;z-index:20;
-  background:rgba(255,255,255,.95);
-  backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(226,232,240,.85);
 }
 .nav{
   max-width:1160px;margin:auto;
-  padding:12px 18px;
+  padding:11px 18px;
   display:flex;align-items:center;justify-content:space-between;gap:12px;
 }
 .brand-box{display:flex;align-items:center;gap:10px}
 .logo-badge{
-  width:46px;height:46px;border-radius:50%;
-  border:1.5px solid var(--line);background:#fff;
+  width:44px;height:44px;border-radius:50%;
+  border:2px solid #dbeafe;background:#fff;
   display:grid;place-items:center;overflow:hidden;
   font-family:'Plus Jakarta Sans',sans-serif;
   font-weight:800;font-size:13px;letter-spacing:-.5px;
-  box-shadow:0 3px 10px rgba(15,23,42,.06);
+  box-shadow:0 4px 12px rgba(29,99,237,.12);
   flex-shrink:0;
 }
 .logo-badge img{width:100%;height:100%;object-fit:cover;display:block}
@@ -62,15 +75,18 @@ a{color:inherit;text-decoration:none}
 .brand-title{
   font-family:'Plus Jakarta Sans',sans-serif;
   font-weight:800;font-size:18px;letter-spacing:.4px;
+  background:linear-gradient(135deg,#0f172a 30%,#1d63ed 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
 }
 .nav-actions{display:flex;align-items:center;gap:8px}
 .icon-btn{
   width:40px;height:40px;border-radius:12px;
   border:1px solid var(--line);background:#fff;
   color:var(--text);display:grid;place-items:center;
-  font-size:17px;transition:.18s ease;
+  font-size:16px;transition:.2s ease;
+  box-shadow:0 2px 6px rgba(15,23,42,.03);
 }
-.icon-btn:hover{border-color:var(--blue);color:var(--blue);background:#f4f8ff}
+.icon-btn:hover{border-color:var(--blue);color:var(--blue);background:#f4f8ff;transform:translateY(-1px)}
 
 /* Search Bar Drawer */
 .search-drawer{
@@ -81,30 +97,45 @@ a{color:inherit;text-decoration:none}
 .search-input{
   width:100%;background:#fff;border:1.5px solid var(--line);
   border-radius:14px;padding:11px 15px;font-size:15px;color:var(--text);outline:none;
+  box-shadow:0 6px 18px rgba(15,23,42,.05);
 }
 .search-input:focus{border-color:var(--blue)}
 
 /* Hero Section */
 .hero{
+  position:relative;
   background:
-    radial-gradient(circle at 50% 0%, rgba(29,99,237,.14), transparent 62%),
-    linear-gradient(180deg, #eef4ff 0%, #f8faff 100%);
-  padding:36px 18px 34px;
+    radial-gradient(circle at 50% -10%, rgba(37,99,235,.16), transparent 60%),
+    radial-gradient(#cbd5e1 1px, transparent 1px),
+    linear-gradient(180deg, #eef4ff 0%, #f6f8fc 100%);
+  background-size:100% 100%, 22px 22px, 100% 100%;
+  padding:38px 18px 36px;
   text-align:center;
-  border-bottom:1px solid #edf2fa;
+  border-bottom:1px solid #e6ecf8;
 }
-.hero-inner{max-width:740px;margin:auto}
+.hero-inner{max-width:760px;margin:auto}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.9);
+  border:1px solid #dbeafe;
+  color:var(--blue);
+  font-size:12.5px;font-weight:700;
+  padding:5px 14px;border-radius:999px;
+  margin-bottom:14px;
+  box-shadow:0 4px 12px rgba(29,99,237,.08);
+}
 .hero h1{
   margin:0;
   font-size:clamp(30px,6.8vw,52px);
   line-height:1.18;
   font-weight:700;
   color:#0b1324;
+  letter-spacing:-.3px;
 }
 .hand-brand{
   display:inline-block;
   font-family:'Caveat',cursive;
-  font-size:clamp(34px,7.5vw,58px);
+  font-size:clamp(35px,7.6vw,60px);
   font-weight:700;
   color:#111827;
   position:relative;
@@ -120,7 +151,7 @@ a{color:inherit;text-decoration:none}
 .hero-sub{
   margin:14px auto 24px;
   max-width:540px;
-  color:var(--muted);
+  color:#475569;
   font-size:16px;
   line-height:1.6;
 }
@@ -130,74 +161,100 @@ a{color:inherit;text-decoration:none}
 }
 .btn-pill{
   border-radius:999px;
-  padding:13px 24px;
+  padding:13px 26px;
   font-weight:700;font-size:15px;
   display:inline-flex;align-items:center;gap:8px;
-  transition:.18s ease;
+  transition:.2s ease;
 }
 .btn-shop{
-  background:linear-gradient(180deg,#2563eb,#1749c7);
+  background:linear-gradient(135deg,#2563eb,#1d4ed8);
   color:#fff;border:0;
-  box-shadow:0 10px 22px rgba(29,99,237,.28);
+  box-shadow:0 10px 24px rgba(29,99,237,.3);
 }
-.btn-shop:hover{transform:translateY(-1px);box-shadow:0 13px 26px rgba(29,99,237,.34)}
+.btn-shop:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(29,99,237,.38)}
 .btn-new{
   background:#fff;color:#0f172a;
-  border:1px solid var(--line);
-  box-shadow:0 4px 14px rgba(15,23,42,.04);
+  border:1px solid #cbd5e1;
+  box-shadow:0 4px 14px rgba(15,23,42,.05);
 }
-.btn-new:hover{border-color:#cbd5e1;background:#f8fafc}
+.btn-new:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-1px)}
 
 /* Container & Section Headers */
-.container{max-width:1160px;margin:auto;padding:22px 18px 64px}
+.container{max-width:1160px;margin:auto;padding:24px 18px 54px}
 .sec-head{
   display:flex;align-items:center;justify-content:space-between;
-  gap:12px;margin:10px 0 14px;
+  gap:12px;margin:6px 0 14px;
 }
 .sec-title{
   margin:0;font-size:clamp(21px,4vw,27px);font-weight:700;
   display:flex;align-items:center;gap:7px;
 }
 .sec-title span.accent-word{color:#64748b;font-weight:600}
-.see-all{
-  font-size:14px;font-weight:600;color:var(--blue);
-  display:inline-flex;align-items:center;gap:4px;
-  background:none;border:0;padding:4px 6px;
+.count-pill{
+  font-size:13px;font-weight:700;color:var(--blue);
+  background:#eff6ff;border:1px solid #dbeafe;
+  padding:4px 12px;border-radius:999px;
+}
+
+/* Compact Filter Pills */
+.filter-bar{
+  display:flex;align-items:center;gap:8px;
+  overflow-x:auto;padding-bottom:6px;margin-bottom:16px;
+  scrollbar-width:none;
+}
+.filter-bar::-webkit-scrollbar{display:none}
+.filter-chip{
+  border:1px solid var(--line);
+  background:#fff;color:#334155;
+  border-radius:999px;padding:7px 15px;
+  font-size:13.5px;font-weight:600;white-space:nowrap;
+  transition:.18s ease;
+  box-shadow:0 2px 6px rgba(15,23,42,.02);
+}
+.filter-chip:hover{border-color:#93c5fd;color:var(--blue)}
+.filter-chip.active{
+  background:var(--blue);color:#fff;border-color:var(--blue);
+  box-shadow:0 6px 14px rgba(29,99,237,.22);
 }
 
 /* Products Grid */
 .prod-grid{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:16px;
+  gap:18px;
 }
 .prod-card{
-  background:#fff;border:1px solid var(--line);
-  border-radius:20px;overflow:hidden;
+  background:#fff;border:1px solid rgba(226,232,240,.9);
+  border-radius:22px;overflow:hidden;
   display:flex;flex-direction:column;
-  box-shadow:var(--shadow);transition:.18s ease;
+  box-shadow:var(--shadow);transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
 }
-.prod-card:hover{transform:translateY(-2px);border-color:#cbd5e1}
+.prod-card:hover{
+  transform:translateY(-4px);
+  border-color:#bfdbfe;
+  box-shadow:var(--shadow-hover);
+}
 .prod-img-wrap{
   position:relative;aspect-ratio:1/1;
-  background:linear-gradient(160deg,#f1f5f9,#e2e8f0);
+  background:linear-gradient(160deg,#f8fafc,#eef2f6);
   overflow:hidden;cursor:pointer;
 }
-.prod-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .28s ease}
-.prod-card:hover .prod-img-wrap img{transform:scale(1.03)}
+.prod-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.prod-card:hover .prod-img-wrap img{transform:scale(1.04)}
 .prod-ph{
   width:100%;height:100%;display:grid;place-items:center;
   font-size:40px;color:#475569;
 }
 .tag-pill{
   position:absolute;top:12px;left:12px;
-  background:#1d63ed;color:#fff;
-  font-size:12px;font-weight:700;
+  background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;
+  font-size:11.5px;font-weight:700;
   padding:4px 10px;border-radius:999px;z-index:2;
+  box-shadow:0 4px 10px rgba(29,99,237,.25);
 }
 .tag-pill.stock-out{
-  background:#dc2626;
-  color:#fff;
+  background:linear-gradient(135deg,#ef4444,#dc2626);
+  box-shadow:0 4px 10px rgba(220,38,38,.25);
 }
 .prod-card.out-of-stock .prod-img-wrap img,
 .prod-card.out-of-stock .prod-img-wrap .prod-ph{
@@ -241,7 +298,7 @@ a{color:inherit;text-decoration:none}
 }
 .btn-stock-out{
   grid-column:1/-1;
-  border-radius:11px;
+  border-radius:12px;
   padding:9px 10px;
   font-size:13px;
   font-weight:700;
@@ -272,29 +329,35 @@ a{color:inherit;text-decoration:none}
 .card-stock-row{
   display:flex;
   align-items:center;
+  justify-content:space-between;
   gap:6px;
   margin-top:2px;
 }
 .card-stock-badge{
   display:inline-flex;
   align-items:center;
-  gap:4px;
+  gap:5px;
   padding:3px 9px;
   border-radius:999px;
   font-size:11.5px;
   font-weight:700;
   line-height:1.25;
 }
+.card-stock-badge::before{
+  content:"";width:6px;height:6px;border-radius:50%;
+}
 .card-stock-badge.in{
   background:#dcfce7;
   color:#15803d;
   border:1px solid #bbf7d0;
 }
+.card-stock-badge.in::before{background:#16a34a}
 .card-stock-badge.out{
   background:#fee2e2;
   color:#b91c1c;
   border:1px solid #fecaca;
 }
+.card-stock-badge.out::before{background:#dc2626}
 
 .float-actions{
   position:absolute;top:10px;right:10px;
@@ -302,10 +365,12 @@ a{color:inherit;text-decoration:none}
 }
 .circle-act{
   width:32px;height:32px;border-radius:50%;
-  background:#fff;border:1px solid #e2e8f0;
+  background:rgba(255,255,255,.94);border:1px solid #e2e8f0;
   color:#334155;display:grid;place-items:center;
   font-size:14px;box-shadow:0 4px 10px rgba(15,23,42,.08);
+  transition:.15s ease;
 }
+.circle-act:hover{transform:scale(1.08)}
 .circle-act.liked{color:#e11d48;border-color:#fecdd3;background:#fff1f2}
 .slide-btn{
   position:absolute;top:54%;transform:translateY(-50%);
@@ -333,21 +398,25 @@ a{color:inherit;text-decoration:none}
 }
 .slide-dots span.active{background:#1d63ed;width:13px;border-radius:99px}
 .prod-body{
-  padding:12px;display:flex;flex-direction:column;gap:6px;flex:1;min-width:0;
+  padding:13px;display:flex;flex-direction:column;gap:6px;flex:1;min-width:0;
+}
+.prod-cat-mini{
+  font-size:11px;font-weight:700;color:var(--blue);
+  text-transform:uppercase;letter-spacing:.3px;
 }
 .prod-title{
   margin:0;cursor:pointer;
-  font-family:'Caveat','Hind Siliguri',sans-serif;
-  font-size:20px;line-height:1.25;font-weight:700;color:#0f172a;
+  font-family:'Plus Jakarta Sans','Hind Siliguri',sans-serif;
+  font-size:15.5px;line-height:1.38;font-weight:700;color:#0f172a;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
 .prod-title:hover{color:var(--blue)}
 .prod-desc{
-  font-size:13px;color:var(--muted);line-height:1.45;
+  font-size:12.5px;color:var(--muted);line-height:1.45;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
 .price-row{
-  display:flex;align-items:baseline;gap:8px;margin-top:auto;
+  display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:4px;
 }
 .price-now{
   font-family:'Plus Jakarta Sans',sans-serif;
@@ -357,15 +426,18 @@ a{color:inherit;text-decoration:none}
   font-size:13px;color:#94a3b8;text-decoration:line-through;
 }
 .order-btns{
-  display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:4px;
+  display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:5px;
 }
 .btn-wa,.btn-ms{
-  border-radius:11px;padding:9px 8px;
+  border-radius:12px;padding:9px 8px;
   font-size:13px;font-weight:700;width:100%;
   display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  transition:.18s ease;
 }
-.btn-wa{background:#16a34a;color:#fff;border:0}
+.btn-wa{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;border:0;box-shadow:0 4px 12px rgba(22,163,74,.2)}
+.btn-wa:hover{filter:brightness(1.05)}
 .btn-ms{background:#eff6ff;color:#1d63ed;border:1px solid #bfdbfe}
+.btn-ms:hover{background:#dbeafe}
 
 .empty-box{
   grid-column:1/-1;background:#fff;border:1px dashed #cbd5e1;
@@ -384,27 +456,27 @@ a{color:inherit;text-decoration:none}
 
 /* Trust Strip */
 .trust-strip{
-  max-width:1160px;margin:0 auto 28px;padding:0 18px;
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+  max-width:1160px;margin:0 auto 30px;padding:0 18px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;
 }
 .trust-item{
-  background:#fff;border:1px solid var(--line);border-radius:16px;
-  padding:13px 15px;display:flex;align-items:center;gap:11px;
-  box-shadow:0 4px 14px rgba(15,23,42,.03);
+  background:#fff;border:1px solid var(--line);border-radius:18px;
+  padding:15px 16px;display:flex;align-items:center;gap:12px;
+  box-shadow:0 6px 18px rgba(15,23,42,.04);
 }
 .trust-ico{
-  width:38px;height:38px;border-radius:11px;background:#eef4ff;
-  color:var(--blue);display:grid;place-items:center;font-size:18px;flex-shrink:0;
+  width:42px;height:42px;border-radius:12px;background:#eef4ff;
+  color:var(--blue);display:grid;place-items:center;font-size:19px;flex-shrink:0;
 }
-.trust-item b{display:block;font-size:14px;color:#0f172a}
-.trust-item span{display:block;font-size:12px;color:var(--muted)}
+.trust-item b{display:block;font-size:14.5px;color:#0f172a}
+.trust-item span{display:block;font-size:12.5px;color:var(--muted)}
 
 /* Footer */
 .footer{
   background:#fff;border-top:1px solid var(--line);
-  padding:28px 18px;text-align:center;color:var(--muted);font-size:14px;
+  padding:30px 18px;text-align:center;color:var(--muted);font-size:14px;
 }
-.footer b{color:var(--text)}
+.footer b{color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:17px}
 .admin-link-btn{
   margin-top:10px;background:#f1f5f9;color:#334155;
   border:1px solid var(--line);border-radius:10px;
@@ -420,7 +492,9 @@ a{color:inherit;text-decoration:none}
   width:46px;height:46px;border-radius:50%;
   color:#fff;display:grid;place-items:center;font-size:19px;
   box-shadow:0 8px 20px rgba(15,23,42,.18);
+  transition:.18s ease;
 }
+.help-btn:hover{transform:scale(1.06)}
 .help-wa{background:#16a34a}
 .help-ms{background:#1d63ed}
 
@@ -501,11 +575,11 @@ a{color:inherit;text-decoration:none}
   .prod-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:640px){
-  .prod-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .prod-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
   .trust-strip{grid-template-columns:1fr;gap:8px}
   .qv-grid{grid-template-columns:1fr;gap:12px}
   .prod-body{padding:10px}
-  .prod-title{font-size:17px}
+  .prod-title{font-size:14.5px}
   .price-now{font-size:17px}
   .order-btns{grid-template-columns:1fr;gap:6px}
   .btn-wa,.btn-ms{padding:8px 10px;font-size:12.5px}
@@ -514,6 +588,10 @@ a{color:inherit;text-decoration:none}
 </style>
 </head>
 <body>
+
+<div class="promo-bar">
+  🔥 <span>FIGURE NOVA</span> — সারা বাংলাদেশে দ্রুত হোম ডেলিভারি · WhatsApp ও Messenger-এ সরাসরি অর্ডার
+</div>
 
 <header class="topbar">
   <nav class="nav">
@@ -534,6 +612,7 @@ a{color:inherit;text-decoration:none}
 
 <section class="hero" id="home">
   <div class="hero-inner">
+    <div class="hero-pill">✨ প্রিমিয়াম ফিগার, ডাই-কাস্ট কার ও গ্যাজেট স্টোর</div>
     <h1>
       আপনার পছন্দের পণ্য<br>
       খুঁজে নিন <span class="hand-brand">Figure Nova</span>-তে
@@ -551,8 +630,9 @@ a{color:inherit;text-decoration:none}
 <main class="container">
   <div class="sec-head" id="featured">
     <h2 class="sec-title">ফিচার্ড <span class="accent-word">পণ্য</span></h2>
-    <span class="see-all" id="productCount" style="cursor:default">০টি পণ্য</span>
+    <span class="count-pill" id="productCount">০টি পণ্য</span>
   </div>
+  <div class="filter-bar" id="filterBar"></div>
   <div class="prod-grid" id="productGrid"></div>
 </main>
 
@@ -702,7 +782,7 @@ a{color:inherit;text-decoration:none}
 <script>
 const WHATSAPP = '8801877049699';
 const MESSENGER = 'https://www.facebook.com/profile.php?id=61596341202718&from_xma_click=1';
-const STORAGE = 'figureNovaProductsV16';
+const STORAGE = 'figureNovaProductsV18';
 const LOGO_STORAGE = 'figureNovaLogoV15';
 const LIKES_KEY = 'figureNovaLikesV15';
 const ADMIN_PASS = '@1Ajmain1@';
@@ -716,15 +796,17 @@ const DEFAULT_PRODUCTS = [
     "oldPrice": 300,
     "salePrice": null,
     "category": "Die-Cast Cars & Collectibles",
-    "image": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3114",
+    "image": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3130",
     "images": [
-      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3114",
-      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3115",
-      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3116",
-      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3111",
-      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3113",
-      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3107",
-      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3106"
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3130",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3131",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3132",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3133",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3134",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3135",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3136",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3137",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3138"
     ],
     "variants": [],
     "stockOut": false,
@@ -1115,6 +1197,11 @@ function toggleSearch() {
   }
 }
 
+function setCategory(cat) {
+  activeCategory = cat;
+  renderAll();
+}
+
 function filterNew() {
   activeCategory = 'All';
   const searchEl = document.getElementById('search');
@@ -1141,6 +1228,16 @@ function shareProduct(id) {
   } else if (navigator.clipboard) {
     navigator.clipboard.writeText(`${shareText} (${location.href})`).catch(() => {});
   }
+}
+
+function renderFilterBar() {
+  const cats = ['All', ...new Set(products.map(p => p.category).filter(Boolean))];
+  const bar = document.getElementById('filterBar');
+  if (!bar) return;
+  bar.innerHTML = cats.map(c => {
+    const label = c === 'All' ? 'সব পণ্য' : c;
+    return `<button type="button" class="filter-chip ${activeCategory === c ? 'active' : ''}" onclick="setCategory('${escapeJsArg(c)}')">${escapeHTML(label)}</button>`;
+  }).join('');
 }
 
 function renderProducts() {
@@ -1202,6 +1299,7 @@ function renderProducts() {
           </div>
         </div>
         <div class="prod-body">
+          ${p.category ? `<span class="prod-cat-mini">${escapeHTML(p.category)}</span>` : ''}
           <h3 class="prod-title" onclick="openQuickView('${escapeJsArg(p.id)}')">${escapeHTML(p.name)}</h3>
           ${variants.length ? `
             <div class="variant-box">
@@ -1275,7 +1373,7 @@ function openQuickView(id, imgIdx = null) {
         ` : ''}
       </div>
       <div style="display:flex;flex-direction:column;gap:8px">
-        <h3 style="margin:0;font-size:21px;line-height:1.3;color:#0f172a">${escapeHTML(p.name)}</h3>
+        <h3 style="margin:0;font-size:20px;line-height:1.35;color:#0f172a">${escapeHTML(p.name)}</h3>
         <div class="card-stock-row">
           <span class="card-stock-badge ${isSelectedOut ? 'out' : 'in'}">${isSelectedOut ? 'স্টক আউট' : 'In Stock'}</span>
         </div>
@@ -1305,6 +1403,7 @@ function closeQuickView() {
 
 function renderAll() {
   renderLogo();
+  renderFilterBar();
   renderProducts();
 }
 
@@ -1479,6 +1578,7 @@ function deleteProduct(id) {
 function resetDefaultProducts() {
   try {
     localStorage.removeItem(STORAGE);
+    localStorage.removeItem('figureNovaProductsV17');
     localStorage.removeItem('figureNovaProductsV15');
     localStorage.removeItem('figureNovaProductsV14');
     localStorage.removeItem('figureNovaProductsV13');
