@@ -600,19 +600,19 @@ a{color:inherit;text-decoration:none}
       <input type="hidden" id="editId">
       <div class="form-grid">
         <div class="field">
-          <label>Product name *</label>
-          <input id="pName" placeholder="যেমন: Fushiguro Megumi Anime Figure">
+          <label>Current Price / বর্তমান দাম (৳) *</label>
+          <input id="pPrice" type="number" min="0" placeholder="যেমন: 730">
         </div>
         <div class="field">
-          <label>Current Price / বর্তমান দাম (৳) *</label>
-          <input id="pPrice" type="number" min="0" placeholder="যেমন: 436">
+          <label>Regular Price / রেগুলার দাম (৳) (ঐচ্ছিক)</label>
+          <input id="pOldPrice" type="number" min="0" placeholder="যেমন: 800">
         </div>
       </div>
 
       <div class="form-grid">
         <div class="field">
-          <label>Old Price / আগের দাম (৳) (ঐচ্ছিক)</label>
-          <input id="pOldPrice" type="number" min="0" placeholder="যেমন: 520">
+          <label>Sale Price / সেল প্রাইস (৳) (ঐচ্ছিক)</label>
+          <input id="pSalePrice" type="number" min="0" placeholder="যেমন: 630">
         </div>
         <div class="field">
           <label>Category</label>
@@ -632,7 +632,7 @@ a{color:inherit;text-decoration:none}
 
       <div class="field">
         <label>ডিজাইন / ভ্যারিয়েন্ট সমূহ (কমা বা নতুন লাইন দিয়ে লিখুন — শেষে <code>*</code> দিলে ওটা Stock Out থাকবে)</label>
-        <textarea id="pVariants" placeholder="যেমন: Megumi 12cm Box, Gojo Q-Version*&#10;অথবা প্রতি লাইনে একটি করে ডিজাইনের নাম দিন" style="min-height:62px"></textarea>
+        <textarea id="pVariants" placeholder="যেমন: Sukuna, Gojo, Megumi*&#10;অথবা প্রতি লাইনে একটি করে ডিজাইনের নাম দিন" style="min-height:62px"></textarea>
       </div>
 
       <div class="field">
@@ -682,10 +682,11 @@ const DEFAULT_LOGO = 'https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_
 
 const DEFAULT_PRODUCTS = [
   {
-    "id": "1796613490188",
-    "name": "Fushiguro Megumi Anime Figure (12cm PVC with Color Box)",
-    "price": 436,
-    "oldPrice": 520,
+    "id": "1796613490199",
+    "name": "Sukuna, Gojo & Fushiguro Megumi Q-Version Anime Figure (12cm PVC with Color Box)",
+    "price": 730,
+    "oldPrice": 730,
+    "salePrice": null,
     "category": "Anime Figure & Toys",
     "image": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3038",
     "images": [
@@ -695,10 +696,12 @@ const DEFAULT_PRODUCTS = [
       "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3040"
     ],
     "variants": [
-      { "name": "Megumi 12cm Box", "stockOut": false }
+      { "name": "Sukuna", "stockOut": false },
+      { "name": "Gojo", "stockOut": false },
+      { "name": "Megumi", "stockOut": false }
     ],
     "stockOut": false,
-    "desc": "Fushiguro Megumi anime figure made of durable PVC material, approx. 12 cm tall and comes in a color box (no assembly needed). Ideal for desk display, room decor, and anime collectors. Delivery charge must be paid in advance to confirm order."
+    "desc": "Sukuna, Gojo & Fushiguro Megumi anime figure made of durable PVC material, approx. 12 cm tall and comes in a color box (no assembly needed). Ideal for desk display, room decor, and anime collectors. Delivery charge must be paid in advance to confirm order."
   },
   {
     "id": "1796613490177",
@@ -780,6 +783,23 @@ function formatVariantsInput(variants) {
   return normalizeVariants(variants)
     .map(v => `${v.name}${v.stockOut ? '*' : ''}`)
     .join('\n');
+}
+
+function getEffectivePrice(p) {
+  if (!p) return 0;
+  const sale = Number(p.salePrice);
+  if (sale > 0) return sale;
+  return Number(p.price || 0);
+}
+
+function getRegularPrice(p) {
+  if (!p) return null;
+  const oldP = Number(p.oldPrice);
+  const baseP = Number(p.price);
+  const effective = getEffectivePrice(p);
+  if (oldP > effective) return oldP;
+  if (baseP > effective) return baseP;
+  return null;
 }
 
 function getProductImages(p) {
@@ -891,7 +911,8 @@ function saveLogoUrl() {
 
 function orderLink(p, platform, chosenVariantName = '') {
   const variantPart = chosenVariantName ? ` [Design: ${chosenVariantName}]` : '';
-  const msg = `Hello FIGURE NOVA! I want to order: ${p.name}${variantPart} (${money(p.price)}). Please share details.`;
+  const finalPrice = getEffectivePrice(p);
+  const msg = `Hello FIGURE NOVA! I want to order: ${p.name}${variantPart} (${money(finalPrice)}). Please share details.`;
   return platform === 'wa'
     ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`
     : MESSENGER;
@@ -997,10 +1018,12 @@ function renderProducts() {
     }
 
     const isSelectedOut = isWholeOut || (activeVariant ? Boolean(activeVariant.stockOut) : false);
-    const hasDiscount = !isWholeOut && Number(p.oldPrice) > Number(p.price);
+    const activePrice = getEffectivePrice(p);
+    const regularPrice = getRegularPrice(p);
+    const hasDiscount = !isWholeOut && regularPrice !== null && regularPrice > activePrice;
     const tag = isWholeOut
       ? 'স্টক আউট'
-      : (hasDiscount ? `${Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100)}% ছাড়` : (idx === 0 ? 'ট্রেন্ডিং' : ''));
+      : (hasDiscount ? `${Math.round(((regularPrice - activePrice) / regularPrice) * 100)}% ছাড়` : (idx === 0 ? 'ট্রেন্ডিং' : ''));
     const imgs = getProductImages(p);
     const curIdx = Math.min(slideIndexMap[p.id] || 0, Math.max(0, imgs.length - 1));
     const activeImg = imgs[curIdx] || '';
@@ -1037,8 +1060,8 @@ function renderProducts() {
           ` : ''}
           ${p.desc ? `<div class="prod-desc">${escapeHTML(p.desc)}</div>` : ''}
           <div class="price-row">
-            <span class="price-now">${money(p.price)}</span>
-            ${hasDiscount ? `<span class="price-old">${money(p.oldPrice)}</span>` : ''}
+            <span class="price-now">${money(activePrice)}</span>
+            ${hasDiscount ? `<span class="price-old">${money(regularPrice)}</span>` : ''}
           </div>
           <div class="order-btns">
             ${isSelectedOut
@@ -1126,7 +1149,7 @@ function logout() {
 }
 
 function resetForm() {
-  ['editId', 'pName', 'pPrice', 'pOldPrice', 'pCategory', 'pVariants', 'pImage', 'pDesc'].forEach(id => document.getElementById(id).value = '');
+  ['editId', 'pName', 'pPrice', 'pOldPrice', 'pSalePrice', 'pCategory', 'pVariants', 'pImage', 'pDesc'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('pStockOut').checked = false;
   document.getElementById('formTitle').textContent = 'নতুন পণ্য যোগ করুন';
 }
@@ -1137,7 +1160,9 @@ function saveProduct() {
   const name = document.getElementById('pName').value.trim();
   const price = document.getElementById('pPrice').value.trim();
   const oldPriceRaw = document.getElementById('pOldPrice').value.trim();
+  const salePriceRaw = document.getElementById('pSalePrice').value.trim();
   const oldPrice = oldPriceRaw !== '' && Number(oldPriceRaw) > 0 ? Number(oldPriceRaw) : null;
+  const salePrice = salePriceRaw !== '' && Number(salePriceRaw) > 0 ? Number(salePriceRaw) : null;
   const category = document.getElementById('pCategory').value.trim() || 'Homemade';
   const variants = parseVariantsInput(document.getElementById('pVariants').value);
   const rawImages = document.getElementById('pImage').value.trim();
@@ -1164,9 +1189,9 @@ function saveProduct() {
   }
 
   if (id) {
-    products = products.map(p => p.id === id ? { ...p, name, price: Number(price), oldPrice, category, variants, image, images, desc, stockOut } : p);
+    products = products.map(p => p.id === id ? { ...p, name, price: Number(price), oldPrice, salePrice, category, variants, image, images, desc, stockOut } : p);
   } else {
-    products.unshift({ id: String(Date.now()), name, price: Number(price), oldPrice, category, variants, image, images, desc, stockOut });
+    products.unshift({ id: String(Date.now()), name, price: Number(price), oldPrice, salePrice, category, variants, image, images, desc, stockOut });
   }
 
   saveAll();
@@ -1184,6 +1209,7 @@ function editProduct(id) {
   document.getElementById('pName').value = p.name;
   document.getElementById('pPrice').value = p.price;
   document.getElementById('pOldPrice').value = p.oldPrice || '';
+  document.getElementById('pSalePrice').value = p.salePrice || '';
   document.getElementById('pCategory').value = p.category;
   document.getElementById('pVariants').value = formatVariantsInput(p.variants);
   document.getElementById('pImage').value = imgs.join('\n');
@@ -1237,7 +1263,9 @@ function renderAdmin() {
   document.getElementById('adminCount').textContent = `মোট ${products.length}টি`;
   document.getElementById('adminList').innerHTML = products.length ? products.map(p => {
     const imgs = getProductImages(p);
-    const hasDiscount = Number(p.oldPrice) > Number(p.price);
+    const activePrice = getEffectivePrice(p);
+    const regularPrice = getRegularPrice(p);
+    const hasDiscount = regularPrice !== null && regularPrice > activePrice;
     const variants = normalizeVariants(p.variants);
     const isOut = Boolean(p.stockOut) || (variants.length > 0 && variants.every(v => v.stockOut));
     return `
@@ -1248,7 +1276,7 @@ function renderAdmin() {
       <div class="grow">
         <b>${escapeHTML(p.name)}</b>
         <span class="stock-badge-mini ${isOut ? 'out' : 'in'}">${isOut ? 'স্টক আউট' : 'ইন স্টক'}</span>
-        <small>${money(p.price)}${hasDiscount ? ` <s>${money(p.oldPrice)}</s>` : ''} · ${escapeHTML(p.category)} · ${imgs.length}টি ছবি</small>
+        <small>Price: ${money(Number(p.price || 0))} · Sale: ${money(activePrice)}${hasDiscount ? ` · Regular: <s>${money(regularPrice)}</s>` : ''} · ${escapeHTML(p.category)} · ${imgs.length}টি ছবি</small>
         ${variants.length ? `
           <div class="var-admin-list">
             ${variants.map((v, i) => `<button type="button" class="var-pill-btn ${v.stockOut ? 'out' : ''}" onclick="toggleVariantStockOut('${escapeJsArg(p.id)}', ${i})" title="ক্লিক করে স্টক পরিবর্তন করুন">${escapeHTML(v.name)}: ${v.stockOut ? 'স্টক আউট' : 'ইন স্টক'}</button>`).join('')}
