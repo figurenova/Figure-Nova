@@ -598,72 +598,75 @@ a{color:inherit;text-decoration:none}
       <p style="color:var(--muted);margin:10px 0 6px">পণ্য পরিচালনা করতে অ্যাডমিন পাসওয়ার্ড দিন।</p>
       <div id="loginStatus" class="status-msg"></div>
       <div class="field">
-        <label>Admin password</label>
+        <label>অ্যাডমিন পাসওয়ার্ড</label>
         <input type="password" id="adminPass" placeholder="পাসওয়ার্ড লিখুন" onkeydown="if(event.key==='Enter')login()">
       </div>
-      <button type="button" class="btn-primary-sm" onclick="login()">Login</button>
+      <button type="button" class="btn-primary-sm" onclick="login()">লগইন</button>
     </div>
 
     <div id="dashboard" class="hidden">
       <div class="note-box">
-        <b>সব মোবাইলে দেখানোর নিয়ম:</b> লোগো বা পণ্য যোগ/এডিট করে নিচে <b>Copy Products Code</b> চাপুন এবং GitHub-এর <code>index.html</code> ফাইলে <code>DEFAULT_PRODUCTS</code> অংশে পেস্ট করে Commit করুন।
+        <b>সবার মোবাইলে দেখাতে:</b> এখানে পণ্য সেভ/এডিট করার পর <b>Copy Products Code</b> চেপে GitHub-এর <code>index.html</code> ফাইলে থাকা <code>DEFAULT_PRODUCTS</code> অংশে পেস্ট করে <b>Commit changes</b> দিন।
       </div>
       <div id="dashStatus" class="status-msg"></div>
 
-      <div class="field">
-        <label>Page Logo URL (লোগোর ছবির লিংক)</label>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <input id="logoInput" placeholder="https://res.cloudinary.com/.../logo.jpg" style="flex:1;min-width:200px">
-          <button class="btn-sec-sm" type="button" onclick="saveLogoUrl()">লোগো সেভ করুন</button>
-        </div>
+      <div class="sec-head">
+        <h3 id="formTitle" style="margin:0;font-size:19px">নতুন পণ্য যোগ করুন</h3>
+        <button type="button" class="tiny" onclick="logout()">লগ আউট</button>
       </div>
 
-      <div class="sec-head" style="margin-top:16px">
-        <h3 id="formTitle" style="margin:0;font-size:19px">নতুন পণ্য যোগ করুন</h3>
-        <button type="button" class="tiny" onclick="logout()">Log out</button>
+      <div class="field">
+        <label>FIGURE NOVA লোগো URL (ওপরের গোল লোগো)</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input id="logoInput" placeholder="https://res.cloudinary.com/.../logo.png" style="flex:1;min-width:200px">
+          <button type="button" class="btn-sec-sm" onclick="saveLogoUrl()">লোগো সেভ</button>
+        </div>
       </div>
 
       <input type="hidden" id="editId">
       <div class="form-grid">
         <div class="field">
-          <label>Current Price / বর্তমান দাম (৳) *</label>
-          <input id="pPrice" type="number" min="0" placeholder="যেমন: 730">
+          <label>Product name *</label>
+          <input id="pName" placeholder="যেমন: Anime Figure / Obito Mask">
         </div>
         <div class="field">
-          <label>Regular Price / রেগুলার দাম (৳) (ঐচ্ছিক)</label>
-          <input id="pOldPrice" type="number" min="0" placeholder="যেমন: 800">
+          <label>Current Price (৳) *</label>
+          <input id="pPrice" type="number" min="0" placeholder="যেমন: 730">
         </div>
       </div>
 
       <div class="form-grid">
         <div class="field">
-          <label>Sale Price / সেল প্রাইস (৳) (ঐচ্ছিক)</label>
-          <input id="pSalePrice" type="number" min="0" placeholder="যেমন: 630">
+          <label>Regular Price (৳ — আগের/মূল দাম, ঐচ্ছিক)</label>
+          <input id="pOldPrice" type="number" min="0" placeholder="যেমন: 800">
         </div>
         <div class="field">
-          <label>Category</label>
-          <input id="pCategory" list="catList" placeholder="যেমন: Anime Figure & Toys">
-          <datalist id="catList">
-            <option>Anime Figure &amp; Toys</option>
-            <option>Anime &amp; Cosplay</option>
-            <option>Lockets &amp; Jewelry</option>
-            <option>Homemade</option>
-            <option>Room Decor</option>
-            <option>Action Figure</option>
-            <option>Mobile Gadgets</option>
-            <option>Unique Gift</option>
-          </datalist>
+          <label>Sale Price (৳ — ছাড়ের দাম, ঐচ্ছিক)</label>
+          <input id="pSalePrice" type="number" min="0" placeholder="যেমন: 630">
         </div>
+      </div>
+
+      <div class="field">
+        <label>Category</label>
+        <input id="pCategory" list="categoryOptions" placeholder="যেমন: Anime Figure & Toys">
+        <datalist id="categoryOptions">
+          <option>Anime Figure & Toys</option>
+          <option>Anime & Cosplay</option>
+          <option>Home & Room Decor / Gadgets & Decor</option>
+          <option>Mobile Gadgets</option>
+          <option>Gaming Accessories</option>
+          <option>Unique Gift Items</option>
+        </datalist>
+      </div>
+
+      <div class="field">
+        <label>Product Images URLs &amp; প্রতি ছবির দাম (ঐচ্ছিক: প্রতিটি লাইনে <code>লিংক | দাম</code> দিন, যেমন: <code>https://.../1.jpg | 150</code>)</label>
+        <textarea id="pImage" placeholder="https://.../pic1.jpg | 150&#10;https://.../pic2.jpg | 250&#10;https://.../pic3.jpg | 130&#10;https://.../pic4.jpg | 730" style="min-height:84px"></textarea>
       </div>
 
       <div class="field">
         <label>ডিজাইন / ভ্যারিয়েন্ট সমূহ (কমা বা নতুন লাইন দিয়ে লিখুন — শেষে <code>*</code> দিলে ওটা Stock Out থাকবে)</label>
         <textarea id="pVariants" placeholder="যেমন: Sukuna, Gojo, Megumi*&#10;অথবা প্রতি লাইনে একটি করে ডিজাইনের নাম দিন" style="min-height:62px"></textarea>
-      </div>
-
-      <div class="field">
-        <label>Product Images URLs (একাধিক ছবির লিংক — কমা বা নতুন লাইন দিয়ে দিন)</label>
-        <textarea id="pImage" placeholder="https://.../pic1.jpg&#10;https://.../pic2.jpg&#10;https://.../pic3.jpg" style="min-height:68px"></textarea>
       </div>
 
       <div class="field">
@@ -716,10 +719,10 @@ const DEFAULT_PRODUCTS = [
     "category": "Anime Figure & Toys",
     "image": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3038",
     "images": [
-      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3038",
-      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3039",
-      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3041",
-      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3040"
+      { "url": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3038", "price": 150 },
+      { "url": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3039", "price": 250 },
+      { "url": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3041", "price": 130 },
+      { "url": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3040", "price": 730 }
     ],
     "variants": [
       { "name": "Sukuna", "stockOut": false },
@@ -734,6 +737,7 @@ const DEFAULT_PRODUCTS = [
     "name": "Naruto Obito Tobi Orange Single-Hole Mask Tobi Madara Cosplay Costume Props Accessories Face Mask",
     "price": 620,
     "oldPrice": 700,
+    "salePrice": null,
     "category": "Anime & Cosplay",
     "image": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/1725",
     "images": [
@@ -742,47 +746,40 @@ const DEFAULT_PRODUCTS = [
       "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/1721"
     ],
     "variants": [
-      { "name": "Single-Hole Orange", "stockOut": false },
-      { "name": "Spiral Edition", "stockOut": false }
+      { "name": "Orange Single-Hole Mask", "stockOut": false }
     ],
     "stockOut": false,
-    "desc": "Premium Obito Uchiha (Tobi) Orange-Red Spiral Cosplay Mask made from durable high-grade moulded plastic. Lightweight, comfortable One-Size fit ideal for anime cosplay, events, photo shoots, and room wall decor. Delivery charge must be paid in advance to confirm order."
+    "desc": "Naruto Obito Tobi orange single-hole cosplay face mask prop, lightweight and comfortable for anime events, cosplay, photoshoots, and wall display. Delivery charge must be paid in advance to confirm order."
   },
   {
     "id": "1796572872506",
     "name": "Trendy Tulip Flower Sea Night Light Handmade DIY Cube Atmosphere Lamp Ornament Event Small Gift",
     "price": 450,
+    "oldPrice": 520,
+    "salePrice": null,
     "category": "Home & Room Decor / Gadgets & Decor",
     "image": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/2837",
     "images": [
       "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/2837"
     ],
     "variants": [
-      { "name": "Warm Light", "stockOut": false },
-      { "name": "Pink Tulip", "stockOut": false }
+      { "name": "Tulip Cube Night Light", "stockOut": false }
     ],
     "stockOut": false,
     "desc": "Modern geometric acrylic ambient night light (approx. 10 × 10 × 10 cm) with button switch, built-in battery & USB plug-in support (less than or equal to 36V). Ideal for room ambience and gifting. Delivery charge must be paid in advance to confirm order."
   }
 ];
 
-let products = loadProducts();
-let likedIds = loadLikes();
-let logoUrl = loadLogo();
-let slideIndexMap = {};
-let selectedVariantMap = {};
-let activeCategory = 'All';
-let isLoggedIn = false;
-
 function normalizeVariants(raw) {
   if (!Array.isArray(raw)) return [];
   return raw
     .map(item => {
       if (typeof item === 'string') {
-        const trimmed = item.trim();
-        if (!trimmed) return null;
-        const isOut = /\*$/.test(trimmed);
-        return { name: trimmed.replace(/\*+$/, '').trim(), stockOut: isOut };
+        const clean = item.trim();
+        if (!clean) return null;
+        const isOut = clean.endsWith('*');
+        const name = (isOut ? clean.slice(0, -1) : clean).trim();
+        return name ? { name, stockOut: isOut } : null;
       }
       if (item && typeof item === 'object' && item.name) {
         return { name: String(item.name).trim(), stockOut: Boolean(item.stockOut) };
@@ -792,49 +789,98 @@ function normalizeVariants(raw) {
     .filter(v => v && v.name);
 }
 
-function parseVariantsInput(text) {
-  if (!text || !text.trim()) return [];
-  return text
-    .split(/[\n,]+/)
-    .map(s => s.trim())
-    .filter(Boolean)
-    .map(s => {
-      const isOut = /\*$/.test(s);
-      return { name: s.replace(/\*+$/, '').trim(), stockOut: isOut };
-    })
-    .filter(v => v.name);
+function parseVariantsInput(text = '') {
+  return normalizeVariants(
+    String(text || '')
+      .replace(/[\u200B-\u200D\uFEFF\r]/g, '')
+      .split(/[\n,]+/)
+      .map(s => s.trim())
+      .filter(Boolean)
+  );
 }
 
-function formatVariantsInput(variants) {
+function formatVariantsInput(variants = []) {
   return normalizeVariants(variants)
-    .map(v => `${v.name}${v.stockOut ? '*' : ''}`)
-    .join('\n');
+    .map(v => v.stockOut ? `${v.name}*` : v.name)
+    .join(', ');
 }
 
-function getEffectivePrice(p) {
+let products = loadProducts();
+let logoUrl = loadLogo();
+let likedIds = loadLikes();
+let activeCategory = 'All';
+let isLoggedIn = false;
+const slideIndexMap = {};
+const selectedVariantMap = {};
+
+function getEffectivePrice(p, slideIdx = null) {
   if (!p) return 0;
+  const entries = getProductImageEntries(p);
+  if (typeof slideIdx === 'number' && entries[slideIdx] && Number(entries[slideIdx].price) > 0) {
+    return Number(entries[slideIdx].price);
+  }
   const sale = Number(p.salePrice);
   if (sale > 0) return sale;
   return Number(p.price || 0);
 }
 
-function getRegularPrice(p) {
+function getRegularPrice(p, currentEffectivePrice = null) {
   if (!p) return null;
   const oldP = Number(p.oldPrice);
   const baseP = Number(p.price);
-  const effective = getEffectivePrice(p);
+  const effective = currentEffectivePrice !== null ? Number(currentEffectivePrice) : getEffectivePrice(p);
   if (oldP > effective) return oldP;
   if (baseP > effective) return baseP;
   return null;
 }
 
-function getProductImages(p) {
+function normalizeImageEntry(item) {
+  if (!item) return null;
+  if (typeof item === 'string') {
+    const clean = item.replace(/[\u200B-\u200D\uFEFF\r]/g, '').trim();
+    if (!clean) return null;
+    const parts = clean.split('|');
+    const url = parts[0].replace(/^[\s"'`]+|[\s"'`]+$/g, '').trim();
+    const rawPrice = parts.length > 1 ? Number(parts[1].replace(/[^\d.]/g, '')) : null;
+    return {
+      url,
+      price: rawPrice && !Number.isNaN(rawPrice) && rawPrice > 0 ? rawPrice : null
+    };
+  }
+  if (typeof item === 'object' && item.url) {
+    const url = String(item.url).replace(/[\u200B-\u200D\uFEFF\r]/g, '').trim();
+    const rawPrice = Number(item.price);
+    return {
+      url,
+      price: rawPrice && !Number.isNaN(rawPrice) && rawPrice > 0 ? rawPrice : null
+    };
+  }
+  return null;
+}
+
+function getProductImageEntries(p) {
   if (!p) return [];
-  if (Array.isArray(p.images) && p.images.length) return p.images.filter(Boolean);
+  if (Array.isArray(p.images) && p.images.length) {
+    return p.images.map(normalizeImageEntry).filter(entry => entry && entry.url);
+  }
   if (typeof p.image === 'string' && p.image.trim()) {
-    return p.image.split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
+    return p.image
+      .replace(/[\u200B-\u200D\uFEFF\r]/g, '')
+      .split(/\n+/)
+      .map(normalizeImageEntry)
+      .filter(entry => entry && entry.url);
   }
   return [];
+}
+
+function getProductImages(p) {
+  return getProductImageEntries(p).map(entry => entry.url);
+}
+
+function formatImageEntriesForInput(p) {
+  return getProductImageEntries(p)
+    .map(entry => entry.price ? `${entry.url} | ${entry.price}` : entry.url)
+    .join('\n');
 }
 
 function stepSlide(id, dir) {
@@ -845,6 +891,36 @@ function stepSlide(id, dir) {
   const cur = slideIndexMap[id] || 0;
   slideIndexMap[id] = (cur + dir + imgs.length) % imgs.length;
   renderProducts();
+}
+
+function attachCardSwipeHandlers() {
+  document.querySelectorAll('.prod-img-wrap[data-prod-id]').forEach(wrap => {
+    if (wrap.dataset.swipeBound === '1') return;
+    wrap.dataset.swipeBound = '1';
+    let startX = 0;
+    let startY = 0;
+    let tracking = false;
+
+    wrap.addEventListener('touchstart', e => {
+      if (!e.touches || e.touches.length !== 1) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      tracking = true;
+    }, { passive: true });
+
+    wrap.addEventListener('touchend', e => {
+      if (!tracking || !e.changedTouches || !e.changedTouches.length) return;
+      tracking = false;
+      const endX = e.changedTouches[0].clientX;
+      const endY = e.changedTouches[0].clientY;
+      const dx = endX - startX;
+      const dy = endY - startY;
+      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+        const prodId = wrap.dataset.prodId;
+        stepSlide(prodId, dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+  });
 }
 
 function selectVariant(prodId, varName) {
@@ -1044,21 +1120,21 @@ function renderProducts() {
     }
 
     const isSelectedOut = isWholeOut || (activeVariant ? Boolean(activeVariant.stockOut) : false);
-    const activePrice = getEffectivePrice(p);
-    const regularPrice = getRegularPrice(p);
+    const imgs = getProductImages(p);
+    const curIdx = Math.min(slideIndexMap[p.id] || 0, Math.max(0, imgs.length - 1));
+    const activeImg = imgs[curIdx] || '';
+    const activePrice = getEffectivePrice(p, curIdx);
+    const regularPrice = getRegularPrice(p, activePrice);
     const hasDiscount = !isWholeOut && regularPrice !== null && regularPrice > activePrice;
     const tag = isWholeOut
       ? 'স্টক আউট'
       : (hasDiscount ? `${Math.round(((regularPrice - activePrice) / regularPrice) * 100)}% ছাড়` : (idx === 0 ? 'ট্রেন্ডিং' : ''));
-    const imgs = getProductImages(p);
-    const curIdx = Math.min(slideIndexMap[p.id] || 0, Math.max(0, imgs.length - 1));
-    const activeImg = imgs[curIdx] || '';
     const hasMulti = imgs.length > 1;
     const dotCount = Math.min(imgs.length, 6);
 
     return `
       <article class="prod-card ${isWholeOut ? 'out-of-stock' : ''}">
-        <div class="prod-img-wrap">
+        <div class="prod-img-wrap" data-prod-id="${escapeHTML(p.id)}">
           ${tag ? `<span class="tag-pill ${isWholeOut ? 'stock-out' : ''}">${tag}</span>` : ''}
           ${activeImg
             ? `<img src="${escapeHTML(activeImg)}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.outerHTML='<div class=\\'prod-ph\\'>✦</div>'">`
@@ -1105,6 +1181,8 @@ function renderProducts() {
       </article>
     `;
   }).join('');
+
+  attachCardSwipeHandlers();
 }
 
 function renderAll() {
@@ -1196,13 +1274,14 @@ function saveProduct() {
   const variants = parseVariantsInput(document.getElementById('pVariants').value);
   // Remove invisible zero-width/BOM characters and extra whitespace from each line/item
   const rawImages = document.getElementById('pImage').value.replace(/[\u200B-\u200D\uFEFF\r]/g, '').trim();
-  const images = rawImages
+  const parsedEntries = rawImages
     ? rawImages
-        .split(/[\n,]+/)
-        .map(s => s.replace(/^[\s"'`]+|[\s"'`]+$/g, '').trim())
-        .filter(Boolean)
+        .split(/\n+/)
+        .map(normalizeImageEntry)
+        .filter(entry => entry && entry.url)
     : [];
-  const image = images[0] || '';
+  const images = parsedEntries.map(entry => entry.price ? { url: entry.url, price: entry.price } : entry.url);
+  const image = parsedEntries[0] ? parsedEntries[0].url : '';
   const desc = document.getElementById('pDesc').value.trim();
   const stockOut = Boolean(document.getElementById('pStockOut').checked);
   const id = document.getElementById('editId').value;
@@ -1217,9 +1296,9 @@ function saveProduct() {
     document.getElementById('pPrice').focus();
     return;
   }
-  const invalidIndex = images.findIndex(url => !/^https?:\/\//i.test(url));
+  const invalidIndex = parsedEntries.findIndex(entry => !/^https?:\/\//i.test(entry.url));
   if (invalidIndex !== -1) {
-    showMsg('dashStatus', `ক্লিক লেগেছে — ${invalidIndex + 1} নম্বর ছবির লিংকটি ঠিক নেই (${images[invalidIndex]}). সব লিংক http:// বা https:// দিয়ে শুরু হতে হবে।`, true);
+    showMsg('dashStatus', `ক্লিক লেগেছে — ${invalidIndex + 1} নম্বর ছবির লিংকটি ঠিক নেই (${parsedEntries[invalidIndex].url}). সব লিংক http:// বা https:// দিয়ে শুরু হতে হবে।`, true);
     document.getElementById('pImage').focus();
     return;
   }
@@ -1240,7 +1319,6 @@ function saveProduct() {
 function editProduct(id) {
   const p = products.find(x => x.id === id);
   if (!p) return;
-  const imgs = getProductImages(p);
   document.getElementById('editId').value = p.id;
   document.getElementById('pName').value = p.name;
   document.getElementById('pPrice').value = p.price;
@@ -1248,7 +1326,7 @@ function editProduct(id) {
   document.getElementById('pSalePrice').value = p.salePrice || '';
   document.getElementById('pCategory').value = p.category;
   document.getElementById('pVariants').value = formatVariantsInput(p.variants);
-  document.getElementById('pImage').value = imgs.join('\n');
+  document.getElementById('pImage').value = formatImageEntriesForInput(p);
   document.getElementById('pDesc').value = p.desc || '';
   document.getElementById('pStockOut').checked = Boolean(p.stockOut);
   document.getElementById('formTitle').textContent = 'পণ্য এডিট করুন';
@@ -1298,12 +1376,14 @@ function copyProductsData() {
 function renderAdmin() {
   document.getElementById('adminCount').textContent = `মোট ${products.length}টি`;
   document.getElementById('adminList').innerHTML = products.length ? products.map(p => {
-    const imgs = getProductImages(p);
-    const activePrice = getEffectivePrice(p);
-    const regularPrice = getRegularPrice(p);
+    const entries = getProductImageEntries(p);
+    const imgs = entries.map(e => e.url);
+    const activePrice = getEffectivePrice(p, 0);
+    const regularPrice = getRegularPrice(p, activePrice);
     const hasDiscount = regularPrice !== null && regularPrice > activePrice;
     const variants = normalizeVariants(p.variants);
     const isOut = Boolean(p.stockOut) || (variants.length > 0 && variants.every(v => v.stockOut));
+    const slidePricesText = entries.filter(e => e.price).map((e, i) => `ছবি ${i + 1}: ${money(e.price)}`).join(', ');
     return `
     <div class="adminitem">
       ${imgs[0]
@@ -1312,7 +1392,7 @@ function renderAdmin() {
       <div class="grow">
         <b>${escapeHTML(p.name)}</b>
         <span class="stock-badge-mini ${isOut ? 'out' : 'in'}">${isOut ? 'স্টক আউট' : 'In Stock'}</span>
-        <small>Price: ${money(Number(p.price || 0))} · Sale: ${money(activePrice)}${hasDiscount ? ` · Regular: <s>${money(regularPrice)}</s>` : ''} · ${escapeHTML(p.category)} · ${imgs.length}টি ছবি</small>
+        <small>Price: ${money(Number(p.price || 0))} · Sale: ${money(activePrice)}${hasDiscount ? ` · Regular: <s>${money(regularPrice)}</s>` : ''} · ${escapeHTML(p.category)} · ${imgs.length}টি ছবি${slidePricesText ? ` (${slidePricesText})` : ''}</small>
         ${variants.length ? `
           <div class="var-admin-list">
             ${variants.map((v, i) => `<button type="button" class="var-pill-btn ${v.stockOut ? 'out' : ''}" onclick="toggleVariantStockOut('${escapeJsArg(p.id)}', ${i})" title="ক্লিক করে স্টক পরিবর্তন করুন">${escapeHTML(v.name)}: ${v.stockOut ? 'স্টক আউট' : 'In Stock'}</button>`).join('')}
