@@ -507,12 +507,16 @@ a{color:inherit;text-decoration:none}
           <input id="pName" placeholder="যেমন: Tulip Night Light">
         </div>
         <div class="field">
-          <label>Price (৳) *</label>
-          <input id="pPrice" type="number" min="0" placeholder="যেমন: 450">
+          <label>Current Price / বর্তমান দাম (৳) *</label>
+          <input id="pPrice" type="number" min="0" placeholder="যেমন: 600">
         </div>
       </div>
 
       <div class="form-grid">
+        <div class="field">
+          <label>Old Price / আগের দাম (৳) (ঐচ্ছিক)</label>
+          <input id="pOldPrice" type="number" min="0" placeholder="যেমন: 700">
+        </div>
         <div class="field">
           <label>Category</label>
           <input id="pCategory" list="catList" placeholder="যেমন: Homemade">
@@ -524,10 +528,11 @@ a{color:inherit;text-decoration:none}
             <option>Unique Gift</option>
           </datalist>
         </div>
-        <div class="field">
-          <label>Product Images URLs (একাধিক ছবির লিংক — কমা বা নতুন লাইন দিয়ে দিন)</label>
-          <textarea id="pImage" placeholder="https://.../pic1.jpg&#10;https://.../pic2.jpg&#10;https://.../pic3.jpg" style="min-height:68px"></textarea>
-        </div>
+      </div>
+
+      <div class="field">
+        <label>Product Images URLs (একাধিক ছবির লিংক — কমা বা নতুন লাইন দিয়ে দিন)</label>
+        <textarea id="pImage" placeholder="https://.../pic1.jpg&#10;https://.../pic2.jpg&#10;https://.../pic3.jpg" style="min-height:68px"></textarea>
       </div>
 
       <div class="field">
@@ -758,7 +763,8 @@ function renderProducts() {
 
   grid.innerHTML = list.map((p, idx) => {
     const isLiked = likedIds.includes(p.id);
-    const tag = idx === 0 ? 'ট্রেন্ডিং' : '';
+    const hasDiscount = Number(p.oldPrice) > Number(p.price);
+    const tag = hasDiscount ? `${Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100)}% ছাড়` : (idx === 0 ? 'ট্রেন্ডিং' : '');
     const imgs = getProductImages(p);
     const curIdx = Math.min(slideIndexMap[p.id] || 0, Math.max(0, imgs.length - 1));
     const activeImg = imgs[curIdx] || '';
@@ -787,6 +793,7 @@ function renderProducts() {
           ${p.desc ? `<div class="prod-desc">${escapeHTML(p.desc)}</div>` : ''}
           <div class="price-row">
             <span class="price-now">${money(p.price)}</span>
+            ${hasDiscount ? `<span class="price-old">${money(p.oldPrice)}</span>` : ''}
           </div>
           <div class="order-btns">
             <a class="btn-wa" target="_blank" rel="noopener" href="${orderLink(p, 'wa')}">WhatsApp</a>
@@ -845,13 +852,15 @@ function logout() {
 }
 
 function resetForm() {
-  ['editId', 'pName', 'pPrice', 'pCategory', 'pImage', 'pDesc'].forEach(id => document.getElementById(id).value = '');
+  ['editId', 'pName', 'pPrice', 'pOldPrice', 'pCategory', 'pImage', 'pDesc'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('formTitle').textContent = 'নতুন পণ্য যোগ করুন';
 }
 
 function saveProduct() {
   const name = document.getElementById('pName').value.trim();
   const price = document.getElementById('pPrice').value;
+  const oldPriceRaw = document.getElementById('pOldPrice').value;
+  const oldPrice = oldPriceRaw !== '' && Number(oldPriceRaw) > 0 ? Number(oldPriceRaw) : null;
   const category = document.getElementById('pCategory').value.trim() || 'Homemade';
   const rawImages = document.getElementById('pImage').value.trim();
   const images = rawImages ? rawImages.split(/[\n,]+/).map(s => s.trim()).filter(Boolean) : [];
@@ -869,9 +878,9 @@ function saveProduct() {
   }
 
   if (id) {
-    products = products.map(p => p.id === id ? { ...p, name, price: Number(price), category, image, images, desc } : p);
+    products = products.map(p => p.id === id ? { ...p, name, price: Number(price), oldPrice, category, image, images, desc } : p);
   } else {
-    products.unshift({ id: String(Date.now()), name, price: Number(price), category, image, images, desc });
+    products.unshift({ id: String(Date.now()), name, price: Number(price), oldPrice, category, image, images, desc });
   }
 
   saveAll();
@@ -888,6 +897,7 @@ function editProduct(id) {
   document.getElementById('editId').value = p.id;
   document.getElementById('pName').value = p.name;
   document.getElementById('pPrice').value = p.price;
+  document.getElementById('pOldPrice').value = p.oldPrice || '';
   document.getElementById('pCategory').value = p.category;
   document.getElementById('pImage').value = imgs.join('\n');
   document.getElementById('pDesc').value = p.desc || '';
@@ -917,6 +927,7 @@ function renderAdmin() {
   document.getElementById('adminCount').textContent = `মোট ${products.length}টি`;
   document.getElementById('adminList').innerHTML = products.length ? products.map(p => {
     const imgs = getProductImages(p);
+    const hasDiscount = Number(p.oldPrice) > Number(p.price);
     return `
     <div class="adminitem">
       ${imgs[0]
@@ -924,7 +935,7 @@ function renderAdmin() {
         : '<div class="prod-ph" style="width:46px;height:46px;border-radius:9px;font-size:18px">✦</div>'}
       <div class="grow">
         <b>${escapeHTML(p.name)}</b>
-        <small>${money(p.price)} · ${escapeHTML(p.category)} · ${imgs.length}টি ছবি</small>
+        <small>${money(p.price)}${hasDiscount ? ` <s>${money(p.oldPrice)}</s>` : ''} · ${escapeHTML(p.category)} · ${imgs.length}টি ছবি</small>
       </div>
       <button class="tiny" onclick="editProduct('${p.id}')">Edit</button>
       <button class="tiny tiny-del" onclick="deleteProduct('${p.id}')">Delete</button>
