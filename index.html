@@ -674,6 +674,7 @@ a{color:inherit;text-decoration:none}
         <button type="button" id="saveProdBtn" class="btn-primary-sm" onclick="saveProduct()">Save product</button>
         <button type="button" class="btn-sec-sm" onclick="resetForm()">Clear</button>
         <button type="button" class="btn-sec-sm" onclick="copyProductsData()">Copy Products Code</button>
+        <button type="button" class="btn-sec-sm" onclick="resetDefaultProducts()">Reset Default Prices</button>
       </div>
 
       <textarea id="exportBox" class="hidden" readonly style="width:100%;height:92px;margin-top:10px;background:#0f172a;color:#86efac;border-radius:12px;padding:10px;font-size:12px"></textarea>
@@ -690,31 +691,69 @@ a{color:inherit;text-decoration:none}
 <script>
 const WHATSAPP = '8801877049699';
 const MESSENGER = 'https://www.facebook.com/profile.php?id=61596341202718&from_xma_click=1';
-const STORAGE = 'figureNovaProductsV6';
-const LOGO_STORAGE = 'figureNovaLogoV6';
-const LIKES_KEY = 'figureNovaLikesV6';
+const STORAGE = 'figureNovaProductsV7';
+const LOGO_STORAGE = 'figureNovaLogoV7';
+const LIKES_KEY = 'figureNovaLikesV7';
 const ADMIN_PASS = '@1Ajmain1@';
 const DEFAULT_LOGO = 'https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/2646';
 
 const DEFAULT_PRODUCTS = [
   {
-    "id": "1796613490199",
-    "name": "Sukuna, Gojo & Fushiguro Megumi Q-Version Anime Figure (12cm PVC with Color Box)",
-    "price": 730,
+    "id": "1796620546943",
+    "name": "Cross-Border Figure Toy Model of Akatsuki Organization Obito, Cartoon Doll Toy Model, Desktop",
+    "price": 520,
     "oldPrice": 800,
     "salePrice": null,
     "category": "Anime Figure & Toys",
     "image": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3038",
     "images": [
-      { "url": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3038", "price": 730 },
-      { "url": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3039", "price": 730 },
-      { "url": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3041", "price": 730 },
-      { "url": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3040", "price": 730 }
+      { "url": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3038", "price": 520 },
+      { "url": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3039", "price": 520 },
+      { "url": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3041", "price": 420 },
+      { "url": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3040", "price": 460 },
+      { "url": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/2837", "price": 440 }
+    ],
+    "variants": [],
+    "stockOut": false,
+    "desc": "Naruto anime collectible figure made of durable PVC material, approx. 10 cm tall and comes packed in an OPP bag (Deer Maru). Great for desk display, room decor, and Naruto fans (recommended for ages 14+). Delivery charge must be paid in advance to confirm order."
+  },
+  {
+    "id": "1796613490205",
+    "name": "New Collection Item (5 Photos)",
+    "price": 450,
+    "oldPrice": null,
+    "salePrice": null,
+    "category": "Anime Figure & Toys",
+    "image": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/2845",
+    "images": [
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/2845",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/2844",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/2848",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/2846",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/2847"
+    ],
+    "variants": [],
+    "stockOut": false,
+    "desc": "Delivery charge must be paid in advance to confirm order."
+  },
+  {
+    "id": "1796613490199",
+    "name": "Sukuna, Gojo & Fushiguro Megumi Q-Version Anime Figure (12cm PVC with Color Box)",
+    "price": 460,
+    "oldPrice": 800,
+    "salePrice": null,
+    "category": "Anime Figure & Toys",
+    "image": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3038",
+    "images": [
+      { "url": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3038", "price": 460 },
+      { "url": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3039", "price": 440 },
+      { "url": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3041", "price": 440 },
+      { "url": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3040", "price": 440 }
     ],
     "variants": [
-      { "name": "Sukuna", "stockOut": false, "price": 730 },
-      { "name": "Gojo", "stockOut": false, "price": 730 },
-      { "name": "Megumi", "stockOut": false, "price": 730 }
+      { "name": "Sukuna", "stockOut": false, "price": 460 },
+      { "name": "Gojo", "stockOut": false, "price": 440 },
+      { "name": "Megumi", "stockOut": false, "price": 440 }
     ],
     "stockOut": false,
     "desc": "Sukuna, Gojo & Fushiguro Megumi anime figure made of durable PVC material, approx. 12 cm tall and comes in a color box (no assembly needed). Ideal for desk display, room decor, and anime collectors. Delivery charge must be paid in advance to confirm order."
@@ -1274,7 +1313,6 @@ function saveProduct() {
   const salePrice = null;
   const category = document.getElementById('pCategory').value.trim() || 'Anime Figure & Toys';
   const variants = [];
-  // Remove invisible zero-width/BOM characters and extra whitespace from each line/item
   const rawImages = document.getElementById('pImage').value.replace(/[\u200B-\u200D\uFEFF\r]/g, '').trim();
   const parsedEntries = rawImages
     ? rawImages
@@ -1361,6 +1399,18 @@ function deleteProduct(id) {
   renderAll();
   renderAdmin();
   showMsg('dashStatus', 'পণ্য মুছে ফেলা হয়েছে।', false);
+}
+
+function resetDefaultProducts() {
+  try {
+    localStorage.removeItem(STORAGE);
+    localStorage.removeItem('figureNovaProductsV6');
+  } catch (e) {}
+  products = DEFAULT_PRODUCTS.map(p => ({ ...p, variants: normalizeVariants(p.variants) }));
+  saveAll();
+  renderAll();
+  renderAdmin();
+  showMsg('dashStatus', 'ডিফল্ট নতুন দাম (520, 520, 420, 460, 440) রিসেট হয়ে লোড হয়েছে!', false);
 }
 
 function copyProductsData() {
