@@ -152,7 +152,7 @@ a{color:inherit;text-decoration:none}
 .container{max-width:1160px;margin:auto;padding:22px 18px 64px}
 .sec-head{
   display:flex;align-items:center;justify-content:space-between;
-  gap:12px;margin:22px 0 14px;
+  gap:12px;margin:10px 0 14px;
 }
 .sec-title{
   margin:0;font-size:clamp(21px,4vw,27px);font-weight:700;
@@ -163,43 +163,6 @@ a{color:inherit;text-decoration:none}
   font-size:14px;font-weight:600;color:var(--blue);
   display:inline-flex;align-items:center;gap:4px;
   background:none;border:0;padding:4px 6px;
-}
-.see-all:hover{text-decoration:underline}
-
-/* Category Cards Strip */
-.cat-strip{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:14px;
-}
-.cat-card{
-  background:#fff;border:1px solid var(--line);
-  border-radius:18px;padding:10px;
-  text-align:center;transition:.18s ease;
-  box-shadow:var(--shadow);
-}
-.cat-card:hover,.cat-card.active{
-  border-color:var(--blue);
-  transform:translateY(-2px);
-}
-.cat-thumb{
-  aspect-ratio:1/1;border-radius:14px;
-  background:linear-gradient(155deg,#e9f0ff,#dce7ff);
-  position:relative;overflow:hidden;
-  display:grid;place-items:center;font-size:32px;
-}
-.cat-thumb img{width:100%;height:100%;object-fit:cover}
-.cat-badge{
-  position:absolute;top:8px;left:8px;
-  background:#1d63ed;color:#fff;
-  font-size:11px;font-weight:700;
-  padding:3px 9px;border-radius:999px;
-}
-.cat-name{
-  margin-top:9px;
-  font-family:'Caveat','Hind Siliguri',sans-serif;
-  font-size:19px;font-weight:700;color:#1e293b;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 
 /* Products Grid */
@@ -218,9 +181,10 @@ a{color:inherit;text-decoration:none}
 .prod-img-wrap{
   position:relative;aspect-ratio:1/1;
   background:linear-gradient(160deg,#f1f5f9,#e2e8f0);
-  overflow:hidden;
+  overflow:hidden;cursor:pointer;
 }
-.prod-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.prod-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .28s ease}
+.prod-card:hover .prod-img-wrap img{transform:scale(1.03)}
 .prod-ph{
   width:100%;height:100%;display:grid;place-items:center;
   font-size:40px;color:#475569;
@@ -229,7 +193,7 @@ a{color:inherit;text-decoration:none}
   position:absolute;top:12px;left:12px;
   background:#1d63ed;color:#fff;
   font-size:12px;font-weight:700;
-  padding:4px 10px;border-radius:999px;
+  padding:4px 10px;border-radius:999px;z-index:2;
 }
 .tag-pill.stock-out{
   background:#dc2626;
@@ -372,11 +336,12 @@ a{color:inherit;text-decoration:none}
   padding:12px;display:flex;flex-direction:column;gap:6px;flex:1;min-width:0;
 }
 .prod-title{
-  margin:0;
+  margin:0;cursor:pointer;
   font-family:'Caveat','Hind Siliguri',sans-serif;
   font-size:20px;line-height:1.25;font-weight:700;color:#0f172a;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
+.prod-title:hover{color:var(--blue)}
 .prod-desc{
   font-size:13px;color:var(--muted);line-height:1.45;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
@@ -406,6 +371,33 @@ a{color:inherit;text-decoration:none}
   grid-column:1/-1;background:#fff;border:1px dashed #cbd5e1;
   border-radius:18px;padding:42px 18px;text-align:center;color:var(--muted);
 }
+
+/* Quick View Modal */
+.qv-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}
+.qv-main{aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:#f1f5f9;border:1px solid var(--line)}
+.qv-main img{width:100%;height:100%;object-fit:cover;display:block}
+.qv-thumbs{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.qv-thumb{width:46px;height:46px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;background:#fff}
+.qv-thumb.active{border-color:var(--blue)}
+.qv-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.qv-desc{font-size:14px;color:#475569;line-height:1.6;margin:8px 0 14px;white-space:pre-line}
+
+/* Trust Strip */
+.trust-strip{
+  max-width:1160px;margin:0 auto 28px;padding:0 18px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+}
+.trust-item{
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:13px 15px;display:flex;align-items:center;gap:11px;
+  box-shadow:0 4px 14px rgba(15,23,42,.03);
+}
+.trust-ico{
+  width:38px;height:38px;border-radius:11px;background:#eef4ff;
+  color:var(--blue);display:grid;place-items:center;font-size:18px;flex-shrink:0;
+}
+.trust-item b{display:block;font-size:14px;color:#0f172a}
+.trust-item span{display:block;font-size:12px;color:var(--muted)}
 
 /* Footer */
 .footer{
@@ -510,9 +502,8 @@ a{color:inherit;text-decoration:none}
 }
 @media(max-width:640px){
   .prod-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .cat-strip{gap:8px}
-  .cat-card{padding:8px;border-radius:15px}
-  .cat-name{font-size:16px}
+  .trust-strip{grid-template-columns:1fr;gap:8px}
+  .qv-grid{grid-template-columns:1fr;gap:12px}
   .prod-body{padding:10px}
   .prod-title{font-size:17px}
   .price-now{font-size:17px}
@@ -558,18 +549,27 @@ a{color:inherit;text-decoration:none}
 </section>
 
 <main class="container">
-  <div class="sec-head">
-    <h2 class="sec-title">ক্যাটাগরি <span class="accent-word">দেখুন</span></h2>
-    <button type="button" class="see-all" onclick="setCategory('All')">সব পণ্য →</button>
-  </div>
-  <div class="cat-strip" id="categoryStrip"></div>
-
   <div class="sec-head" id="featured">
     <h2 class="sec-title">ফিচার্ড <span class="accent-word">পণ্য</span></h2>
     <span class="see-all" id="productCount" style="cursor:default">০টি পণ্য</span>
   </div>
   <div class="prod-grid" id="productGrid"></div>
 </main>
+
+<section class="trust-strip" aria-label="Store Highlights">
+  <div class="trust-item">
+    <div class="trust-ico">🚚</div>
+    <div><b>সারা বাংলাদেশে ডেলিভারি</b><span>নিরাপদ প্যাকেজিং ও দ্রুত হোম ডেলিভারি</span></div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-ico">✨</div>
+    <div><b>বাছাইকৃত কালেকশন</b><span>ট্রেন্ডি ফিগার, ডাই-কাস্ট কার ও ইউনিক গিফট</span></div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-ico">💬</div>
+    <div><b>সহজ ও সরাসরি অর্ডার</b><span>WhatsApp বা Messenger-এ ১ ক্লিকে অর্ডার</span></div>
+  </div>
+</section>
 
 <footer class="footer">
   <b>FIGURE NOVA</b>
@@ -582,6 +582,16 @@ a{color:inherit;text-decoration:none}
 <div class="float-help">
   <a class="help-btn help-wa" id="floatWa" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a>
   <a class="help-btn help-ms" id="floatMs" target="_blank" rel="noopener" aria-label="Messenger">✉</a>
+</div>
+
+<div class="modal" id="qvModal" onclick="if(event.target===this)closeQuickView()">
+  <div class="dialog" onclick="event.stopPropagation()" style="width:min(720px,100%)">
+    <div class="dialog-head">
+      <span id="qvCategory" style="font-size:13px;font-weight:700;color:var(--blue)"></span>
+      <button type="button" class="close-btn" onclick="closeQuickView()">✕</button>
+    </div>
+    <div id="qvContent"></div>
+  </div>
 </div>
 
 <div class="modal" id="adminModal" onclick="if(event.target===this)closeAdmin()">
@@ -641,6 +651,7 @@ a{color:inherit;text-decoration:none}
           <label>Category</label>
           <input id="pCategory" list="categoryOptions" placeholder="যেমন: Anime Figure & Toys">
           <datalist id="categoryOptions">
+            <option>Die-Cast Cars & Collectibles</option>
             <option>Anime Figure & Toys</option>
             <option>Anime & Cosplay</option>
             <option>Home & Room Decor / Gadgets & Decor</option>
@@ -691,13 +702,34 @@ a{color:inherit;text-decoration:none}
 <script>
 const WHATSAPP = '8801877049699';
 const MESSENGER = 'https://www.facebook.com/profile.php?id=61596341202718&from_xma_click=1';
-const STORAGE = 'figureNovaProductsV15';
+const STORAGE = 'figureNovaProductsV16';
 const LOGO_STORAGE = 'figureNovaLogoV15';
 const LIKES_KEY = 'figureNovaLikesV15';
 const ADMIN_PASS = '@1Ajmain1@';
 const DEFAULT_LOGO = 'https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/2646';
 
 const DEFAULT_PRODUCTS = [
+  {
+    "id": "1796620546980",
+    "name": "1:64 Scale Premium Full Metal Die-Cast Sports Car 🚘🔥",
+    "price": 250,
+    "oldPrice": 300,
+    "salePrice": null,
+    "category": "Die-Cast Cars & Collectibles",
+    "image": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3114",
+    "images": [
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3114",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3115",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3116",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3111",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3113",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3107",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3106"
+    ],
+    "variants": [],
+    "stockOut": false,
+    "desc": "Premium 1:64 scale full metal body die-cast sports & supercar miniature model with realistic detailing. Ideal gift for kids and car collectors. Safe packaging with home delivery all over Bangladesh (delivery charge must be paid in advance to confirm order)."
+  },
   {
     "id": "1796620546970",
     "name": "Cartoon Alloy Pendants Manufacturer Wholesale Anime Movie Merchandise Accessories Melon Seeds",
@@ -855,25 +887,6 @@ function normalizeVariants(raw) {
       return null;
     })
     .filter(v => v && v.name);
-}
-
-function parseVariantsInput(text = '') {
-  return normalizeVariants(
-    String(text || '')
-      .replace(/[\u200B-\u200D\uFEFF\r]/g, '')
-      .split(/[\n,]+/)
-      .map(s => s.trim())
-      .filter(Boolean)
-  );
-}
-
-function formatVariantsInput(variants = []) {
-  return normalizeVariants(variants)
-    .map(v => {
-      const base = v.price ? `${v.name} | ${v.price}` : v.name;
-      return v.stockOut ? `${base}*` : base;
-    })
-    .join(', ');
 }
 
 let products = loadProducts();
@@ -1109,11 +1122,6 @@ function filterNew() {
   renderAll();
 }
 
-function setCategory(cat) {
-  activeCategory = cat;
-  renderAll();
-}
-
 function toggleLike(id) {
   if (likedIds.includes(id)) {
     likedIds = likedIds.filter(x => x !== id);
@@ -1133,37 +1141,6 @@ function shareProduct(id) {
   } else if (navigator.clipboard) {
     navigator.clipboard.writeText(`${shareText} (${location.href})`).catch(() => {});
   }
-}
-
-function renderCategories() {
-  const uniqueCats = [...new Set(products.map(p => p.category).filter(Boolean))];
-  const cards = uniqueCats.slice(0, 3).map((cat, idx) => {
-    const sample = products.find(p => p.category === cat);
-    const sampleImg = sample ? getProductImages(sample)[0] : '';
-    const badgeText = idx === 0 ? 'জনপ্রিয়' : (idx === 2 ? 'নতুন' : '');
-    return `
-      <div class="cat-card ${activeCategory === cat ? 'active' : ''}" onclick="setCategory('${escapeJsArg(cat)}')">
-        <div class="cat-thumb">
-          ${badgeText ? `<span class="cat-badge">${badgeText}</span>` : ''}
-          ${sampleImg
-            ? `<img src="${escapeHTML(sampleImg)}" alt="${escapeHTML(cat)}" loading="lazy" onerror="this.outerHTML='✦'">`
-            : '✦'}
-        </div>
-        <div class="cat-name">${escapeHTML(cat)}</div>
-      </div>
-    `;
-  });
-
-  while (cards.length < 3) {
-    const num = cards.length + 1;
-    cards.push(`
-      <div class="cat-card ${activeCategory === 'All' ? 'active' : ''}" onclick="setCategory('All')">
-        <div class="cat-thumb">✨</div>
-        <div class="cat-name">Collection ${num}</div>
-      </div>
-    `);
-  }
-  document.getElementById('categoryStrip').innerHTML = cards.join('');
 }
 
 function renderProducts() {
@@ -1208,24 +1185,24 @@ function renderProducts() {
 
     return `
       <article class="prod-card ${isWholeOut ? 'out-of-stock' : ''}">
-        <div class="prod-img-wrap" data-prod-id="${escapeHTML(p.id)}">
+        <div class="prod-img-wrap" data-prod-id="${escapeHTML(p.id)}" onclick="openQuickView('${escapeJsArg(p.id)}')">
           ${tag ? `<span class="tag-pill ${isWholeOut ? 'stock-out' : ''}">${tag}</span>` : ''}
           ${activeImg
             ? `<img src="${escapeHTML(activeImg)}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.outerHTML='<div class=\\'prod-ph\\'>✦</div>'">`
             : '<div class="prod-ph">✦</div>'}
           ${hasMulti ? `
-            <button type="button" class="slide-btn slide-prev" onclick="stepSlide('${escapeJsArg(p.id)}', -1)" aria-label="Previous image">‹</button>
-            <button type="button" class="slide-btn slide-next" onclick="stepSlide('${escapeJsArg(p.id)}', 1)" aria-label="Next image">›</button>
+            <button type="button" class="slide-btn slide-prev" onclick="event.stopPropagation();stepSlide('${escapeJsArg(p.id)}', -1)" aria-label="Previous image">‹</button>
+            <button type="button" class="slide-btn slide-next" onclick="event.stopPropagation();stepSlide('${escapeJsArg(p.id)}', 1)" aria-label="Next image">›</button>
             <span class="slide-count">${curIdx + 1}/${imgs.length}</span>
             <div class="slide-dots">${Array.from({ length: dotCount }).map((_, i) => `<span class="${(curIdx % dotCount) === i ? 'active' : ''}"></span>`).join('')}</div>
           ` : ''}
           <div class="float-actions">
-            <button type="button" class="circle-act ${isLiked ? 'liked' : ''}" onclick="toggleLike('${escapeJsArg(p.id)}')" aria-label="Like">♥</button>
-            <button type="button" class="circle-act" onclick="shareProduct('${escapeJsArg(p.id)}')" aria-label="Share">⤴</button>
+            <button type="button" class="circle-act ${isLiked ? 'liked' : ''}" onclick="event.stopPropagation();toggleLike('${escapeJsArg(p.id)}')" aria-label="Like">♥</button>
+            <button type="button" class="circle-act" onclick="event.stopPropagation();shareProduct('${escapeJsArg(p.id)}')" aria-label="Share">⤴</button>
           </div>
         </div>
         <div class="prod-body">
-          <h3 class="prod-title">${escapeHTML(p.name)}</h3>
+          <h3 class="prod-title" onclick="openQuickView('${escapeJsArg(p.id)}')">${escapeHTML(p.name)}</h3>
           ${variants.length ? `
             <div class="variant-box">
               ${variants.map(v => {
@@ -1260,9 +1237,74 @@ function renderProducts() {
   attachCardSwipeHandlers();
 }
 
+function openQuickView(id, imgIdx = null) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  const imgs = getProductImages(p);
+  const curIdx = imgIdx !== null ? imgIdx : Math.min(slideIndexMap[p.id] || 0, Math.max(0, imgs.length - 1));
+  if (imgIdx !== null) {
+    slideIndexMap[p.id] = imgIdx;
+    renderProducts();
+  }
+  const variants = normalizeVariants(p.variants);
+  const allVariantsOut = variants.length > 0 && variants.every(v => v.stockOut);
+  const isWholeOut = Boolean(p.stockOut) || allVariantsOut;
+  const activeVariant = variants.find(v => v.name === selectedVariantMap[p.id]) || variants.find(v => !v.stockOut) || variants[0] || null;
+  const isSelectedOut = isWholeOut || (activeVariant ? Boolean(activeVariant.stockOut) : false);
+  const activePrice = getEffectivePrice(p, curIdx, activeVariant);
+  const regularPrice = getRegularPrice(p, activePrice);
+  const hasDiscount = !isWholeOut && regularPrice !== null && regularPrice > activePrice;
+
+  document.getElementById('qvCategory').textContent = p.category || 'FIGURE NOVA';
+  document.getElementById('qvContent').innerHTML = `
+    <div class="qv-grid">
+      <div>
+        <div class="qv-main">
+          ${imgs[curIdx]
+            ? `<img src="${escapeHTML(imgs[curIdx])}" alt="${escapeHTML(p.name)}">`
+            : '<div class="prod-ph">✦</div>'}
+        </div>
+        ${imgs.length > 1 ? `
+          <div class="qv-thumbs">
+            ${imgs.map((u, i) => `
+              <button type="button" class="qv-thumb ${i === curIdx ? 'active' : ''}" onclick="openQuickView('${escapeJsArg(p.id)}', ${i})">
+                <img src="${escapeHTML(u)}" alt="" loading="lazy">
+              </button>
+            `).join('')}
+          </div>
+        ` : ''}
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <h3 style="margin:0;font-size:21px;line-height:1.3;color:#0f172a">${escapeHTML(p.name)}</h3>
+        <div class="card-stock-row">
+          <span class="card-stock-badge ${isSelectedOut ? 'out' : 'in'}">${isSelectedOut ? 'স্টক আউট' : 'In Stock'}</span>
+        </div>
+        <div class="price-row" style="margin-top:4px">
+          <span class="price-now" style="font-size:24px">${money(activePrice)}</span>
+          ${hasDiscount ? `<span class="price-old" style="font-size:15px">${money(regularPrice)}</span>` : ''}
+        </div>
+        ${p.desc ? `<div class="qv-desc">${escapeHTML(p.desc)}</div>` : ''}
+        <div class="order-btns" style="margin-top:auto">
+          ${isSelectedOut
+            ? `<span class="btn-stock-out">স্টক আউট (Stock Out)</span>`
+            : `
+              <a class="btn-wa" target="_blank" rel="noopener" href="${orderLink(p, 'wa', activeVariant ? activeVariant.name : '', activePrice)}">WhatsApp-এ অর্ডার</a>
+              <a class="btn-ms" target="_blank" rel="noopener" href="${MESSENGER}">Messenger-এ অর্ডার</a>
+            `
+          }
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById('qvModal').classList.add('show');
+}
+
+function closeQuickView() {
+  document.getElementById('qvModal').classList.remove('show');
+}
+
 function renderAll() {
   renderLogo();
-  renderCategories();
   renderProducts();
 }
 
@@ -1437,6 +1479,7 @@ function deleteProduct(id) {
 function resetDefaultProducts() {
   try {
     localStorage.removeItem(STORAGE);
+    localStorage.removeItem('figureNovaProductsV15');
     localStorage.removeItem('figureNovaProductsV14');
     localStorage.removeItem('figureNovaProductsV13');
     localStorage.removeItem('figureNovaProductsV12');
@@ -1501,4 +1544,4 @@ document.getElementById('floatMs').href = MESSENGER;
 renderAll();
 </script>
 </body>
-</html>
+</html
