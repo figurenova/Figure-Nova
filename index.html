@@ -521,6 +521,7 @@ a{color:inherit;text-decoration:none}
           <label>Category</label>
           <input id="pCategory" list="catList" placeholder="যেমন: Homemade">
           <datalist id="catList">
+            <option>Anime &amp; Cosplay</option>
             <option>Homemade</option>
             <option>Room Decor</option>
             <option>Action Figure</option>
@@ -560,21 +561,25 @@ a{color:inherit;text-decoration:none}
 <script>
 const WHATSAPP = '8801877049699';
 const MESSENGER = 'https://www.facebook.com/profile.php?id=61596341202718&from_xma_click=1';
-const STORAGE = 'figureNovaProductsV1';
+const STORAGE = 'figureNovaProductsV2';
 const LOGO_STORAGE = 'figureNovaLogoV1';
 const LIKES_KEY = 'figureNovaLikesV1';
 const ADMIN_PASS = '@1Ajmain1@';
 const DEFAULT_LOGO = 'https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/2646';
 
- const DEFAULT_PRODUCTS = [
+const DEFAULT_PRODUCTS = [
   {
     "id": "1796613490177",
     "name": "Naruto Obito Tobi Orange Single-Hole Mask Tobi Madara Cosplay Costume Props Accessories Face Mask",
     "price": 620,
     "oldPrice": 700,
-    "category": "Action & Cosplay",
-    "image": "",
-    "images": [],
+    "category": "Anime & Cosplay",
+    "image": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/1725",
+    "images": [
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/1725",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/1724",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/1721"
+    ],
     "desc": "Premium Obito Uchiha (Tobi) Orange-Red Spiral Cosplay Mask made from durable high-grade moulded plastic. Lightweight, comfortable One-Size fit ideal for anime cosplay, events, photo shoots, and room wall decor. Delivery charge must be paid in advance to confirm order."
   },
   {
@@ -582,7 +587,10 @@ const DEFAULT_LOGO = 'https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_
     "name": "Trendy Tulip Flower Sea Night Light Handmade DIY Cube Atmosphere Lamp Ornament Event Small Gift",
     "price": 450,
     "category": "Home & Room Decor / Gadgets & Decor",
-    "image": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/2837",
+    "image": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/2837.jpg",
+    "images": [
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/2837.jpg"
+    ],
     "desc": "Modern geometric acrylic ambient night light (approx. 10 × 10 × 10 cm) with button switch, built-in battery & USB plug-in support (less than or equal to 36V). Ideal for room ambience and gifting. Delivery charge must be paid in advance to confirm order."
   }
 ];
