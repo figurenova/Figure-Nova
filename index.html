@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -782,13 +783,35 @@ a{color:inherit;text-decoration:none}
 <script>
 const WHATSAPP = '8801877049699';
 const MESSENGER = 'https://www.facebook.com/profile.php?id=61596341202718&from_xma_click=1';
-const STORAGE = 'figureNovaProductsV19';
+const STORAGE = 'figureNovaProductsV21';
 const LOGO_STORAGE = 'figureNovaLogoV15';
 const LIKES_KEY = 'figureNovaLikesV15';
 const ADMIN_PASS = '@1Ajmain1@';
 const DEFAULT_LOGO = 'https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/2646';
 
 const DEFAULT_PRODUCTS = [
+  {
+    "id": "1796620546990",
+    "name": "Genuine Baokemeng Series Ornaments Trendy Blind Box Pokémon Car Pikachu Model Doll Hand Toy",
+    "price": 520,
+    "oldPrice": 600,
+    "salePrice": null,
+    "category": "Anime Figure & Toys",
+    "image": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3279",
+    "images": [
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3279",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3283",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3282",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3284",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3287",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3286",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3285",
+      "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3280"
+    ],
+    "variants": [],
+    "stockOut": true,
+    "desc": "Genuine Baokemeng Series Pokémon Pikachu blind box mini figure ornament made of durable PVC material. Cute and compact collectible model ideal for car dashboard, desk display, room decor, and Pokémon fans. Currently Out of Stock."
+  },
   {
     "id": "1796620546980",
     "name": "1:64 Scale Premium Full Metal Die-Cast Sports Car 🚘🔥",
@@ -815,8 +838,8 @@ const DEFAULT_PRODUCTS = [
   {
     "id": "1796620546970",
     "name": "Cartoon Alloy Pendants Manufacturer Wholesale Anime Movie Merchandise Accessories Melon Seeds",
-    "price": 299,
-    "oldPrice": null,
+    "price": 250,
+    "oldPrice": 299,
     "salePrice": null,
     "category": "Anime & Cosplay",
     "image": "https://res.cloudinary.com/izz5t4pv/image/upload/f_auto,q_auto/3065",
@@ -1273,7 +1296,7 @@ function renderProducts() {
     const activeImg = imgs[curIdx] || '';
     const activePrice = getEffectivePrice(p, curIdx, activeVariant);
     const regularPrice = getRegularPrice(p, activePrice);
-    const hasDiscount = !isWholeOut && regularPrice !== null && regularPrice > activePrice;
+    const hasDiscount = regularPrice !== null && regularPrice > activePrice;
     const tag = isWholeOut
       ? 'স্টক আউট'
       : (hasDiscount ? `${Math.round(((regularPrice - activePrice) / regularPrice) * 100)}% ছাড়` : (idx === 0 ? 'ট্রেন্ডিং' : ''));
@@ -1351,7 +1374,7 @@ function openQuickView(id, imgIdx = null) {
   const isSelectedOut = isWholeOut || (activeVariant ? Boolean(activeVariant.stockOut) : false);
   const activePrice = getEffectivePrice(p, curIdx, activeVariant);
   const regularPrice = getRegularPrice(p, activePrice);
-  const hasDiscount = !isWholeOut && regularPrice !== null && regularPrice > activePrice;
+  const hasDiscount = regularPrice !== null && regularPrice > activePrice;
 
   document.getElementById('qvCategory').textContent = p.category || 'FIGURE NOVA';
   document.getElementById('qvContent').innerHTML = `
@@ -1578,6 +1601,8 @@ function deleteProduct(id) {
 function resetDefaultProducts() {
   try {
     localStorage.removeItem(STORAGE);
+    localStorage.removeItem('figureNovaProductsV20');
+    localStorage.removeItem('figureNovaProductsV19');
     localStorage.removeItem('figureNovaProductsV18');
     localStorage.removeItem('figureNovaProductsV17');
     localStorage.removeItem('figureNovaProductsV15');
@@ -1646,3 +1671,4 @@ renderAll();
 </script>
 </body>
 </html>
+```
